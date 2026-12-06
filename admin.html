@@ -637,20 +637,26 @@
                 }
 
                 let target = districtData[wilayahKey];
+
+                // Pastikan struktur objek sub-kategori aman (mencegah undefined error)
+                if (!target.dewasa) target.dewasa = { laki: 0, perempuan: 0 };
+                if (!target.vulnerable) target.vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
+                if (!target.ageGeneral) target.ageGeneral = { anak: 0, dewasa: 0 };
+
                 const totalJiwaInput = laki + perempuan;
                 const totalRentanInput = balita + anak + bumil + disabilitas + lansia;
 
                 if (inputMode === "ADD") {
-                    target.poskoCount += poskoCount;
-                    target.kk += kk;
-                    target.dewasa.laki += laki;
-                    target.dewasa.perempuan += perempuan;
-                    target.vulnerable.balita += balita;
-                    target.ageGeneral.anak += anak;
-                    target.vulnerable.bumilBusui += bumil;
-                    target.vulnerable.disabilitasSakit += disabilitas;
-                    target.vulnerable.lansia += lansia;
-                    target.deltaToday += totalJiwaInput;
+                    target.poskoCount = (target.poskoCount || 0) + poskoCount;
+                    target.kk = (target.kk || 0) + kk;
+                    target.dewasa.laki = (target.dewasa.laki || 0) + laki;
+                    target.dewasa.perempuan = (target.dewasa.perempuan || 0) + perempuan;
+                    target.vulnerable.balita = (target.vulnerable.balita || 0) + balita;
+                    target.ageGeneral.anak = (target.ageGeneral.anak || 0) + anak;
+                    target.vulnerable.bumilBusui = (target.vulnerable.bumilBusui || 0) + bumil;
+                    target.vulnerable.disabilitasSakit = (target.vulnerable.disabilitasSakit || 0) + disabilitas;
+                    target.vulnerable.lansia = (target.vulnerable.lansia || 0) + lansia;
+                    target.deltaToday = (target.deltaToday || 0) + totalJiwaInput;
                 } else {
                     target.poskoCount = poskoCount;
                     target.kk = kk;
@@ -672,7 +678,6 @@
                 if (syncLogs.length > 50) syncLogs.pop();
                 localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(syncLogs));
 
-                // Auto update ticker
                 document.getElementById("ticker-input").value = logText;
                 localStorage.setItem(STORAGE_TICKER_KEY, logText);
 
@@ -688,7 +693,6 @@
                 showToast("Terjadi kesalahan saat memproses form admin.", "error");
             }
         }
-
         function saveTickerMessage() {
             try {
                 const tickerVal = document.getElementById("ticker-input").value.trim();
