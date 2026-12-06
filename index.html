@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUSDALOPS - Contoh Tampilan Dashboard Pengungsi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js untuk Grafik Otomatis -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for command center feeds */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Smooth CSS ticker animation */
+        @keyframes tickerMove {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-ticker {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerMove 26s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Main Container -->
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+        <!-- BARIS 1: HEADER & QUICK ACTION BAR -->
+        <header class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 sm:p-5 shadow-lg backdrop-blur-sm space-y-3.5">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+
+                <!-- Left: Logo Resmi & Identitas Instansi -->
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                    <!-- Slot Logo Resmi BPBD Provinsi Papua (Ganti src dengan file logo-bpbd-papua.png resmi jika tersedia) -->
+                    <div class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-950/90 border border-orange-500/40 shadow-lg shrink-0 overflow-hidden p-1.5" title="BPBD Provinsi Papua">
+                        <img
+                            src="logo-bpbd-papua.png"
+                            alt="Logo BPBD Provinsi Papua"
+                            class="w-full h-full object-contain"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        />
+                        <!-- Cadangan Emblem Vektor BPBD jika file gambar eksternal belum dimuat -->
+                        <svg style="display: none;" class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4L8 14V31C8 46.5 18.2 57.6 32 61C45.8 57.6 56 46.5 56 31V14L32 4Z" fill="#0F172A" stroke="#F97316" stroke-width="3"/>
+                            <circle cx="32" cy="31" r="16" fill="#EA580C" fill-opacity="0.2" stroke="#FB923C" stroke-width="2"/>
+                            <path d="M32 16L45 39H19L32 16Z" fill="#0284C7" stroke="#E0F2FE" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M23 34C26 31.5 29 31.5 32 34C35 36.5 38 36.5 41 34" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-0.5">
+                        <span class="block text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+                            Pemerintah Provinsi Papua
+                        </span>
+                        <h1 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight text-white leading-none">
+                            BPBD PROVINSI PAPUA
+                        </h1>
+                        <p class="text-xs sm:text-sm font-bold tracking-wider text-amber-400 uppercase pt-1">
+                            PUSDALOPS PB &bull; DASHBOARD DATA PENGUNGSI KONFLIK SOSIAL
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Live Sync, Jam WIT & Kontrol Filter -->
+                <div class="flex flex-col xl:items-end gap-2.5">
+                    <!-- Baris Atas Kanan: Indikator Live Sync & Jam WIT -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span class="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">Live Sync</span>
+                        </div>
+                        <span id="live-clock" class="font-mono text-xs text-slate-200 bg-slate-800/90 px-3 py-1 rounded-md border border-slate-700/80 tabular-nums">
+                            Memuat waktu WIT...
+                        </span>
+                    </div>
+
+                    <!-- Baris Bawah Kanan: Filter Pos Pengungsian & Salin Ringkasan -->
+                    <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-auto">
+                            <label for="wilayah-filter" class="sr-only">Filter Pos Pengungsian</label>
+                            <select id="wilayah-filter" onchange="handleFilterChange()" class="w-full sm:w-64 bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 transition cursor-pointer">
+                                <option value="ALL">Semua Pos Pengungsian</option>
+                                <option value="TONGKONAN_KOTARAJA">Posko Tongkonan Kotaraja</option>
+                                <option value="MUARA_TAMI">Distrik Muara Tami</option>
+                                <option value="ABEPURA">Distrik Abepura</option>
+                                <option value="JAYAPURA_UTARA">Distrik Jayapura Utara</option>
+                            </select>
+                        </div>
+
+                        <button onclick="copySummaryReport()" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+                            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Salin Ringkasan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticker Update Realtime -->
+            <div class="pt-2 border-t border-slate-800/80 flex items-center gap-3 overflow-hidden">
+                <div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-1 rounded-md text-xs font-bold shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>UPDATE REALTIME:</span>
+                </div>
+                <div class="relative w-full overflow-hidden whitespace-nowrap">
+                    <p id="emergency-ticker-text" class="animate-ticker text-xs sm:text-sm font-medium text-slate-300">
+                        Menunggu pembaruan data penambahan pengungsi dari Panel Admin PUSDALOPS PB Provinsi Papua...
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARIS ATAS: 4 KARTU METRIK UTAMA -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Kartu 1: Total Pengungsi -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Pengungsi</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <p id="stat-total-jiwa" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0</p>
+                            <span class="text-xs font-semibold text-slate-400">Jiwa</span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 bg-sky-500/10 border border-sky-500/20 rounded-lg text-sky-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center gap-2">
+                    <span id="stat-jiwa-delta" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">
+                        +0 Jiwa Hari Ini
+                    </span>
+                </div>
+            </div>
+
+            <!-- Kartu 2: Total KK -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total KK</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <p id="stat-total-kk" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0</p>
+                            <span class="text-xs font-semibold text-slate-400">Keluarga</span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span id="stat-rata-jiwa" class="text-xs font-medium text-slate-400 tabular-nums">
+                        Rata-rata 0.0 jiwa / KK
+                    </span>
+                </div>
+            </div>
+
+            <!-- Kartu 3: Total Kelompok Rentan (Ditukar ke posisi 3) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Kelompok Rentan</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <p id="stat-kelompok-rentan" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0</p>
+                            <span class="text-xs font-semibold text-slate-400">Jiwa</span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 bg-rose-500/10 border border-rose-500/20 rounded-lg text-rose-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center gap-2">
+                    <span id="stat-rentan-persen" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/30 tabular-nums">
+                        0.0% dari total pengungsi
+                    </span>
+                </div>
+            </div>
+
+            <!-- Kartu 4: Posko Pengungsian Aktif (Ditukar ke posisi 4) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Posko Pengungsian Aktif</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <p id="stat-posko-aktif" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0</p>
+                            <span class="text-xs font-semibold text-slate-400">Titik Posko</span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-xs font-medium text-slate-400">
+                        Tersebar di wilayah terdampak
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARIS TENGAH: RINCIAN PENGUNGSI (7 KARTU DEMOGRAFI & KONDISI KHUSUS) -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-md space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white">Rincian Pengungsi (Jenis Kelamin, Usia &amp; Kondisi Khusus)</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Distribusi demografi berdasarkan jenis kelamin, kelompok usia, ibu hamil/menyusui, serta disabilitas</p>
+                </div>
+                <span id="gender-total-label" class="text-xs font-mono text-sky-400 bg-sky-500/10 px-3 py-1.5 rounded-md border border-sky-500/20 self-start sm:self-auto tabular-nums">
+                    Total: 0 Jiwa (100% Terpilah)
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3.5">
+                <!-- Kartu 1: Laki-laki -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-blue-500/40 rounded-xl p-4 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Laki-Laki</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">Gender</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-laki-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-laki-persen" class="text-xs font-bold text-blue-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-laki" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: Perempuan -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-pink-500/40 rounded-xl p-4 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-pink-400 uppercase tracking-wider">Perempuan</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">Gender</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-perempuan-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-perempuan-persen" class="text-xs font-bold text-pink-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-perempuan" class="h-full bg-pink-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 3: Balita -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-sky-500/40 rounded-xl p-4 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Balita</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">0–4 Thn</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-balita-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-balita-persen" class="text-xs font-bold text-sky-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-balita" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 4: Anak-anak -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-teal-500/40 rounded-xl p-4 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-teal-400 uppercase tracking-wider">Anak-anak</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">5–17 Thn</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-anak-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-anak-persen" class="text-xs font-bold text-teal-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-anak" class="h-full bg-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 5: Ibu Hamil & Menyusui -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-rose-500/40 rounded-xl p-4 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-1.5 mb-3">
+                            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider leading-tight">Ibu Hamil &amp; Menyusui</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800 shrink-0">Khusus</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-bumil-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-bumil-persen" class="text-xs font-bold text-rose-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-bumil" class="h-full bg-rose-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 6: Disabilitas -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-purple-500/40 rounded-xl p-4 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Disabilitas</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">Khusus</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-disabilitas-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-disabilitas-persen" class="text-xs font-bold text-purple-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-disabilitas" class="h-full bg-purple-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu 7: Lansia -->
+                <div class="bg-slate-950/60 border border-slate-800 hover:border-amber-500/40 rounded-xl p-4 flex flex-col justify-between transition sm:col-span-2 lg:col-span-2 xl:col-span-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Lansia</span>
+                            <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">60+ Thn</span>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-1.5">
+                            <div class="flex items-baseline gap-1">
+                                <p id="stat-lansia-jiwa" class="text-2xl font-extrabold text-white tabular-nums">0</p>
+                                <span class="text-[11px] text-slate-400">Jiwa</span>
+                            </div>
+                            <span id="stat-lansia-persen" class="text-xs font-bold text-amber-400 font-mono tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="bar-lansia" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARIS BAWAH: GRAFIK VISUALISASI DATA OTOMATIS -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Grafik 1: Sebaran Pengungsi per Wilayah / Kategori (2 Kolom) -->
+            <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-md flex flex-col justify-between space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 id="main-chart-title" class="text-base sm:text-lg font-bold text-white">Sebaran Pengungsi &amp; KK per Wilayah/Posko</h2>
+                        <p id="main-chart-subtitle" class="text-xs sm:text-sm text-slate-400">Perbandingan otomatis total jiwa dan kepala keluarga (KK) antar titik pengungsian</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 self-start sm:self-auto">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Auto-Update
+                    </span>
+                </div>
+                <div class="relative w-full h-72 sm:h-80">
+                    <canvas id="wilayahChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Grafik 2: Proporsi Kelompok Rentan (1 Kolom) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-md flex flex-col justify-between space-y-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white">Proporsi Kelompok Rentan</h2>
+                    <p id="rentan-chart-subtitle" class="text-xs sm:text-sm text-slate-400">Komposisi prioritas penanganan medis &amp; logistik khusus</p>
+                </div>
+                <div class="relative w-full h-72 sm:h-80 flex items-center justify-center">
+                    <canvas id="rentanChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Hidden textarea for iframe-safe clipboard copying -->
+    <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none"></textarea>
+
+    <script>
+        // Shared storage keys & channel synchronized with Panel Admin
+        const STORAGE_DATA_KEY = "pusdalops_pengungsi_data_v1";
+        const STORAGE_TICKER_KEY = "pusdalops_pengungsi_ticker_v1";
+        const CHANNEL_NAME = "pusdalops_sync_channel";
+
+        // Nilai awal seluruh angka diset ke 0
+        const DEFAULT_DISTRICTS = {
+            TONGKONAN_KOTARAJA: {
+                name: "Posko Tongkonan Kotaraja",
+                poskoCount: 0,
+                deltaToday: 0,
+                kk: 0,
+                gender: { laki: 0, perempuan: 0 },
+                ageGeneral: { anak: 0, dewasa: 0 },
+                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
+            },
+            MUARA_TAMI: {
+                name: "Distrik Muara Tami",
+                poskoCount: 0,
+                deltaToday: 0,
+                kk: 0,
+                gender: { laki: 0, perempuan: 0 },
+                ageGeneral: { anak: 0, dewasa: 0 },
+                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
+            },
+            ABEPURA: {
+                name: "Distrik Abepura",
+                poskoCount: 0,
+                deltaToday: 0,
+                kk: 0,
+                gender: { laki: 0, perempuan: 0 },
+                ageGeneral: { anak: 0, dewasa: 0 },
+                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
+            },
+            JAYAPURA_UTARA: {
+                name: "Distrik Jayapura Utara",
+                poskoCount: 0,
+                deltaToday: 0,
+                kk: 0,
+                gender: { laki: 0, perempuan: 0 },
+                ageGeneral: { anak: 0, dewasa: 0 },
+                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
+            }
+        };
+
+        // Instance Chart.js
+        let wilayahChartInstance = null;
+        let rentanChartInstance = null;
+
+        function getFormattedWITTimestamp() {
+            try {
+                const now = new Date();
+                const dayName = new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    weekday: "long"
+                }).format(now);
+
+                const dateStr = new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric"
+                }).format(now);
+
+                const timeStr = new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                }).format(now).replace(/\./g, ":");
+
+                return `Pukul ${timeStr} WIT, ${dayName}, ${dateStr}`;
+            } catch (e) {
+                return "Waktu WIT";
+            }
+        }
+
+        function sanitizeNonNegativeInt(val, fallback = 0) {
+            const parsed = parseInt(val, 10);
+            return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+        }
+
+        function normalizeDistrictEntry(key, rawItem) {
+            const base = DEFAULT_DISTRICTS[key] || {
+                name: key,
+                poskoCount: 0,
+                deltaToday: 0,
+                kk: 0,
+                gender: { laki: 0, perempuan: 0 },
+                ageGeneral: { anak: 0, dewasa: 0 },
+                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
+            };
+            const item = rawItem && typeof rawItem === "object" ? rawItem : {};
+            const gender = item.gender && typeof item.gender === "object" ? item.gender : {};
+            const ageGeneral = item.ageGeneral && typeof item.ageGeneral === "object" ? item.ageGeneral : {};
+            const vulnerable = item.vulnerable && typeof item.vulnerable === "object" ? item.vulnerable : {};
+
+            return {
+                name: typeof item.name === "string" && item.name.trim() ? item.name.trim() : base.name,
+                poskoCount: sanitizeNonNegativeInt(item.poskoCount, 0),
+                deltaToday: sanitizeNonNegativeInt(item.deltaToday, 0),
+                kk: sanitizeNonNegativeInt(item.kk, 0),
+                gender: {
+                    laki: sanitizeNonNegativeInt(gender.laki, 0),
+                    perempuan: sanitizeNonNegativeInt(gender.perempuan, 0)
+                },
+                ageGeneral: {
+                    anak: sanitizeNonNegativeInt(ageGeneral.anak, 0),
+                    dewasa: sanitizeNonNegativeInt(ageGeneral.dewasa, 0)
+                },
+                vulnerable: {
+                    bayi: sanitizeNonNegativeInt(vulnerable.bayi, 0),
+                    balita: sanitizeNonNegativeInt(vulnerable.balita, 0),
+                    lansia: sanitizeNonNegativeInt(vulnerable.lansia, 0),
+                    bumilBusui: sanitizeNonNegativeInt(vulnerable.bumilBusui, 0),
+                    disabilitasSakit: sanitizeNonNegativeInt(vulnerable.disabilitasSakit, 0)
+                }
+            };
+        }
+
+        function loadDistrictsFromSync() {
+            try {
+                const raw = localStorage.getItem(STORAGE_DATA_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
+                        const normalized = {};
+                        Object.entries(parsed).forEach(([key, val]) => {
+                            normalized[key] = normalizeDistrictEntry(key, val);
+                        });
+                        return normalized;
+                    }
+                }
+            } catch (e) {
+                console.warn("Gagal membaca data sinkronisasi:", e);
+            }
+            const fallback = {};
+            Object.entries(DEFAULT_DISTRICTS).forEach(([key, val]) => {
+                fallback[key] = normalizeDistrictEntry(key, val);
+            });
+            return fallback;
+        }
+
+        function updateRealtimeTicker(addedJiwa = 0, timestampOverride = null) {
+            const tickerEl = document.getElementById("emergency-ticker-text");
+            if (!tickerEl) return;
+
+            const timeLabel = timestampOverride || getFormattedWITTimestamp();
+            const customTicker = localStorage.getItem(STORAGE_TICKER_KEY);
+            const totalDeltaToday = Object.values(districtData).reduce((acc, d) => acc + (d.deltaToday || 0), 0);
+            const displayCount = addedJiwa > 0 ? addedJiwa : totalDeltaToday;
+
+            if (customTicker && customTicker.trim() && addedJiwa === 0) {
+                tickerEl.textContent = `${customTicker.trim()}`;
+            } else {
+                tickerEl.textContent = `Tambahan ${displayCount.toLocaleString("id-ID")} Jiwa hari ini (${timeLabel}) • Data terverifikasi otomatis oleh PUSDALOPS PB BPBD Provinsi Papua.`;
+            }
+        }
+
+        function syncWilayahDropdown() {
+            const select = document.getElementById("wilayah-filter");
+            if (!select) return;
+            const prevValue = select.value;
+
+            select.innerHTML = "";
+            const allOption = document.createElement("option");
+            allOption.value = "ALL";
+            allOption.textContent = "Semua Pos Pengungsian";
+            select.appendChild(allOption);
+
+            Object.entries(districtData).forEach(([key, item]) => {
+                const opt = document.createElement("option");
+                opt.value = key;
+                opt.textContent = item.name;
+                select.appendChild(opt);
+            });
+
+            if (prevValue === "ALL" || districtData[prevValue]) {
+                select.value = prevValue;
+                currentFilter = prevValue;
+            } else {
+                select.value = "ALL";
+                currentFilter = "ALL";
+            }
+        }
+
+        function handleAdminSyncUpdate(sourceLabel) {
+            districtData = loadDistrictsFromSync();
+            syncWilayahDropdown();
+            renderDashboard();
+
+            const totalDelta = Object.values(districtData).reduce((acc, d) => acc + d.deltaToday, 0);
+            updateRealtimeTicker(totalDelta);
+            showToast(`Dashboard & grafik tersinkron (${sourceLabel}).`, "sky");
+        }
+
+        let districtData = loadDistrictsFromSync();
+        let currentFilter = "ALL";
+        let latestReportText = "";
+
+        try {
+            if ("BroadcastChannel" in window) {
+                const dashboardChannel = new BroadcastChannel(CHANNEL_NAME);
+                dashboardChannel.onmessage = (event) => {
+                    if (event.data && event.data.type === "DATA_UPDATED") {
+                        handleAdminSyncUpdate("Live Channel");
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn("BroadcastChannel tidak didukung:", e);
+        }
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === STORAGE_DATA_KEY || event.key === STORAGE_TICKER_KEY) {
+                handleAdminSyncUpdate("Storage");
+            }
+        });
+
+        function updateWITClock() {
+            try {
+                const now = new Date();
+                const dateStr = new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    weekday: "short",
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }).format(now);
+
+                const timeStr = new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }).format(now).replace(/\./g, ":");
+
+                document.getElementById("live-clock").textContent = `${dateStr} • ${timeStr} WIT`;
+            } catch (error) {
+                document.getElementById("live-clock").textContent = "Waktu WIT Aktif";
+            }
+        }
+
+        function renderCharts(totals) {
+            if (typeof Chart === "undefined") return;
+
+            const wilayahCanvas = document.getElementById("wilayahChart");
+            const rentanCanvas = document.getElementById("rentanChart");
+            if (!wilayahCanvas || !rentanCanvas) return;
+
+            // --- 1. KONFIGURASI GRAFIK UTAMA (BAR CHART OTOMATIS) ---
+            const mainTitleEl = document.getElementById("main-chart-title");
+            const mainSubEl = document.getElementById("main-chart-subtitle");
+
+            let barLabels = [];
+            let barDatasets = [];
+
+            if (currentFilter === "ALL") {
+                mainTitleEl.textContent = "Sebaran Pengungsi & KK per Wilayah/Posko";
+                mainSubEl.textContent = "Perbandingan otomatis total jiwa dan kepala keluarga (KK) antar titik pengungsian";
+
+                const entries = Object.values(districtData);
+                barLabels = entries.map(d => d.name.replace("Komplek Gedung ", ""));
+                const jiwaData = entries.map(d => d.gender.laki + d.gender.perempuan);
+                const kkData = entries.map(d => d.kk);
+
+                barDatasets = [
+                    {
+                        label: "Total Pengungsi (Jiwa)",
+                        data: jiwaData,
+                        backgroundColor: "rgba(56, 189, 248, 0.85)",
+                        borderColor: "#38bdf8",
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        barPercentage: 0.65
+                    },
+                    {
+                        label: "Kepala Keluarga (KK)",
+                        data: kkData,
+                        backgroundColor: "rgba(129, 140, 248, 0.85)",
+                        borderColor: "#818cf8",
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        barPercentage: 0.65
+                    }
+                ];
+            } else {
+                const selected = districtData[currentFilter];
+                mainTitleEl.textContent = `Distribusi Demografi - ${selected ? selected.name : ""}`;
+                mainSubEl.textContent = "Rincian otomatis jumlah jiwa berdasarkan kategori demografi pada wilayah terpilih";
+
+                barLabels = ["Laki-Laki", "Perempuan", "Balita", "Anak-anak", "Ibu Hamil/Menyusui", "Disabilitas", "Lansia"];
+                barDatasets = [
+                    {
+                        label: "Jumlah (Jiwa)",
+                        data: [
+                            totals.totalLaki,
+                            totals.totalPerempuan,
+                            totals.totalBalita,
+                            totals.totalAnak,
+                            totals.totalBumil,
+                            totals.totalDisabilitas,
+                            totals.totalLansia
+                        ],
+                        backgroundColor: [
+                            "rgba(59, 130, 246, 0.85)",
+                            "rgba(236, 72, 153, 0.85)",
+                            "rgba(56, 189, 248, 0.85)",
+                            "rgba(45, 212, 191, 0.85)",
+                            "rgba(251, 113, 133, 0.85)",
+                            "rgba(192, 132, 252, 0.85)",
+                            "rgba(251, 191, 36, 0.85)"
+                        ],
+                        borderRadius: 6,
+                        barPercentage: 0.55
+                    }
+                ];
+            }
+
+            if (wilayahChartInstance) {
+                wilayahChartInstance.data.labels = barLabels;
+                wilayahChartInstance.data.datasets = barDatasets;
+                wilayahChartInstance.update();
+            } else {
+                wilayahChartInstance = new Chart(wilayahCanvas.getContext("2d"), {
+                    type: "bar",
+                    data: {
+                        labels: barLabels,
+                        datasets: barDatasets
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: "index",
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                position: "top",
+                                align: "end",
+                                labels: {
+                                    color: "#cbd5e1",
+                                    font: { family: "'Inter', sans-serif", size: 12, weight: "600" },
+                                    usePointStyle: true,
+                                    pointStyle: "circle",
+                                    padding: 16
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: "#0f172a",
+                                titleColor: "#f8fafc",
+                                bodyColor: "#e2e8f0",
+                                borderColor: "#334155",
+                                borderWidth: 1,
+                                padding: 10,
+                                cornerRadius: 8
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    color: "#94a3b8",
+                                    font: { family: "'Inter', sans-serif", size: 11, weight: "500" }
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: "rgba(51, 65, 85, 0.45)" },
+                                ticks: {
+                                    color: "#94a3b8",
+                                    font: { family: "'JetBrains Mono', monospace", size: 11 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- 2. KONFIGURASI GRAFIK KELOMPOK RENTAN (DOUGHNUT CHART OTOMATIS) ---
+            const rentanData = [
+                totals.totalBalita,
+                totals.totalBumil,
+                totals.totalDisabilitas,
+                totals.totalLansia
+            ];
+
+            if (rentanChartInstance) {
+                rentanChartInstance.data.datasets[0].data = rentanData;
+                rentanChartInstance.update();
+            } else {
+                rentanChartInstance = new Chart(rentanCanvas.getContext("2d"), {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Balita (0-4 Thn)", "Ibu Hamil & Menyusui", "Disabilitas", "Lansia (60+ Thn)"],
+                        datasets: [{
+                            data: rentanData,
+                            backgroundColor: [
+                                "#38bdf8",
+                                "#fb7185",
+                                "#c084fc",
+                                "#fbbf24"
+                            ],
+                            borderColor: "#0f172a",
+                            borderWidth: 3,
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "66%",
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: {
+                                    color: "#cbd5e1",
+                                    font: { family: "'Inter', sans-serif", size: 11, weight: "500" },
+                                    usePointStyle: true,
+                                    pointStyle: "circle",
+                                    padding: 14
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: "#0f172a",
+                                titleColor: "#f8fafc",
+                                bodyColor: "#e2e8f0",
+                                borderColor: "#334155",
+                                borderWidth: 1,
+                                padding: 10,
+                                cornerRadius: 8,
+                                callbacks: {
+                                    label: function(context) {
+                                        const val = context.raw || 0;
+                                        const sum = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const pct = sum > 0 ? ((val / sum) * 100).toFixed(1) : "0.0";
+                                        return ` ${context.label}: ${val.toLocaleString("id-ID")} Jiwa (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function renderDashboard() {
+            let totalKK = 0, totalLaki = 0, totalPerempuan = 0;
+            let totalBalita = 0, totalAnak = 0, totalBumil = 0, totalDisabilitas = 0, totalLansia = 0;
+            let totalPosko = 0, totalDelta = 0;
+
+            const selectedEntries = currentFilter === "ALL"
+                ? Object.values(districtData)
+                : (districtData[currentFilter] ? [districtData[currentFilter]] : []);
+
+            selectedEntries.forEach(d => {
+                totalKK += d.kk;
+                totalLaki += d.gender.laki;
+                totalPerempuan += d.gender.perempuan;
+                totalBalita += d.vulnerable.balita;
+                totalAnak += d.ageGeneral.anak;
+                totalBumil += d.vulnerable.bumilBusui;
+                totalDisabilitas += d.vulnerable.disabilitasSakit;
+                totalLansia += d.vulnerable.lansia;
+                totalPosko += d.poskoCount;
+                totalDelta += d.deltaToday;
+            });
+
+            const totalJiwa = totalLaki + totalPerempuan;
+            const totalRentan = totalBalita + totalBumil + totalDisabilitas + totalLansia;
+            const persenRentan = totalJiwa > 0 ? ((totalRentan / totalJiwa) * 100).toFixed(1) : "0.0";
+            const rataJiwaPerKK = totalKK > 0 ? (totalJiwa / totalKK).toFixed(1) : "0.0";
+
+            document.getElementById("stat-total-jiwa").textContent = totalJiwa.toLocaleString("id-ID");
+            document.getElementById("stat-jiwa-delta").textContent = `+${totalDelta} Jiwa Hari Ini`;
+            document.getElementById("stat-total-kk").textContent = totalKK.toLocaleString("id-ID");
+            document.getElementById("stat-rata-jiwa").textContent = `Rata-rata ${rataJiwaPerKK} jiwa / KK`;
+            document.getElementById("stat-posko-aktif").textContent = totalPosko.toLocaleString("id-ID");
+            document.getElementById("stat-kelompok-rentan").textContent = totalRentan.toLocaleString("id-ID");
+            document.getElementById("stat-rentan-persen").textContent = `${persenRentan}% dari total pengungsi`;
+
+            updateDemographicCard("laki", totalLaki, totalJiwa);
+            updateDemographicCard("perempuan", totalPerempuan, totalJiwa);
+            updateDemographicCard("balita", totalBalita, totalJiwa);
+            updateDemographicCard("anak", totalAnak, totalJiwa);
+            updateDemographicCard("bumil", totalBumil, totalJiwa);
+            updateDemographicCard("disabilitas", totalDisabilitas, totalJiwa);
+            updateDemographicCard("lansia", totalLansia, totalJiwa);
+
+            document.getElementById("gender-total-label").textContent = `Total: ${totalJiwa.toLocaleString("id-ID")} Jiwa (100% Terpilah)`;
+
+            renderCharts({
+                totalLaki,
+                totalPerempuan,
+                totalBalita,
+                totalAnak,
+                totalBumil,
+                totalDisabilitas,
+                totalLansia
+            });
+
+            const scopeName = currentFilter === "ALL"
+                ? "Semua Pos Pengungsian"
+                : districtData[currentFilter].name;
+
+            latestReportText = [
+                `LAPORAN PUSDALOPS PB BPBD PROVINSI PAPUA - ${scopeName.toUpperCase()}`,
+                `Total Pengungsi: ${totalJiwa.toLocaleString("id-ID")} Jiwa (+${totalDelta} Hari Ini)`,
+                `Total KK: ${totalKK.toLocaleString("id-ID")} KK (Rata-rata ${rataJiwaPerKK} jiwa/KK)`,
+                `Kelompok Rentan: ${totalRentan.toLocaleString("id-ID")} Jiwa (${persenRentan}%)`,
+                `Posko Aktif: ${totalPosko} Titik`,
+                `Rincian: Laki-Laki ${totalLaki}, Perempuan ${totalPerempuan}, Balita ${totalBalita}, Anak ${totalAnak}, Bumil/Busui ${totalBumil}, Disabilitas ${totalDisabilitas}, Lansia ${totalLansia}`
+            ].join("\n");
+        }
+
+        function updateDemographicCard(id, count, total) {
+            const pct = total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
+            document.getElementById(`stat-${id}-jiwa`).textContent = count.toLocaleString("id-ID");
+            document.getElementById(`stat-${id}-persen`).textContent = `${pct}%`;
+            document.getElementById(`bar-${id}`).style.width = `${Math.min(Math.max(parseFloat(pct), 0), 100)}%`;
+        }
+
+        function handleFilterChange() {
+            currentFilter = document.getElementById("wilayah-filter").value;
+            renderDashboard();
+        }
+
+        function copySummaryReport() {
+            try {
+                const helper = document.getElementById("clipboard-helper");
+                helper.value = latestReportText;
+                helper.select();
+                helper.setSelectionRange(0, helper.value.length);
+                const copied = document.execCommand("copy");
+                if (copied) {
+                    showToast("Ringkasan data berhasil disalin ke clipboard.", "sky");
+                } else {
+                    showToast("Silakan salin teks ringkasan secara manual.", "rose");
+                }
+            } catch (error) {
+                showToast("Tidak dapat menyalin ringkasan secara otomatis.", "rose");
+            }
+        }
+
+        function showToast(message, color = "emerald") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+
+            const colorMap = {
+                emerald: "bg-slate-900 border-emerald-500 text-emerald-300",
+                sky: "bg-slate-900 border-sky-500 text-sky-300",
+                rose: "bg-slate-900 border-rose-500 text-rose-300"
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 shadow-xl border border-slate-700 text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colorMap[color]}`;
+            toast.innerHTML = `
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        window.onload = function() {
+            updateWITClock();
+            setInterval(updateWITClock, 1000);
+            syncWilayahDropdown();
+            renderDashboard();
+
+            const initialDelta = Object.values(districtData).reduce((acc, d) => acc + d.deltaToday, 0);
+            updateRealtimeTicker(initialDelta);
+        };
+    </script>
+</body>
+</html>
