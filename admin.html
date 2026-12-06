@@ -506,6 +506,12 @@
                 const savedData = localStorage.getItem(STORAGE_DATA_KEY);
                 if (savedData) {
                     districtData = JSON.parse(savedData);
+                    // Validasi dan pastikan semua struktur sub-objek aman (mencegah undefined property)
+                    for (const key in districtData) {
+                        if (!districtData[key].dewasa) districtData[key].dewasa = { laki: 0, perempuan: 0 };
+                        if (!districtData[key].vulnerable) districtData[key].vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
+                        if (!districtData[key].ageGeneral) districtData[key].ageGeneral = { anak: 0, dewasa: 0 };
+                    }
                 } else {
                     districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
                     localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(districtData));
@@ -553,6 +559,8 @@
                 setBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold bg-amber-600 text-white transition cursor-pointer";
                 addBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer";
             }
+            onWilayahSelectChange();
+            updatePreviewInfo();
         }
 
         function populateWilayahDropdown() {
@@ -575,17 +583,32 @@
             const key = document.getElementById("admin-wilayah").value;
             if (!key || !districtData[key]) return;
             const target = districtData[key];
+            if (!target.dewasa) target.dewasa = { laki: 0, perempuan: 0 };
+            if (!target.vulnerable) target.vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
+            if (!target.ageGeneral) target.ageGeneral = { anak: 0, dewasa: 0 };
+
             if (inputMode === "SET") {
-                document.getElementById("admin-posko").value = target.poskoCount;
-                document.getElementById("admin-kk").value = target.kk;
-                document.getElementById("admin-laki").value = target.dewasa.laki;
-                document.getElementById("admin-perempuan").value = target.dewasa.perempuan;
-                document.getElementById("admin-balita").value = target.vulnerable.balita;
-                document.getElementById("admin-anak").value = target.ageGeneral.anak;
-                document.getElementById("admin-bumil").value = target.vulnerable.bumilBusui;
-                document.getElementById("admin-disabilitas").value = target.vulnerable.disabilitasSakit;
-                document.getElementById("admin-lansia").value = target.vulnerable.lansia;
+                document.getElementById("admin-posko").value = target.poskoCount || 0;
+                document.getElementById("admin-kk").value = target.kk || 0;
+                document.getElementById("admin-laki").value = target.dewasa.laki || 0;
+                document.getElementById("admin-perempuan").value = target.dewasa.perempuan || 0;
+                document.getElementById("admin-balita").value = target.vulnerable.balita || 0;
+                document.getElementById("admin-anak").value = target.ageGeneral.anak || 0;
+                document.getElementById("admin-bumil").value = target.vulnerable.bumilBusui || 0;
+                document.getElementById("admin-disabilitas").value = target.vulnerable.disabilitasSakit || 0;
+                document.getElementById("admin-lansia").value = target.vulnerable.lansia || 0;
+            } else {
+                document.getElementById("admin-posko").value = 0;
+                document.getElementById("admin-kk").value = 0;
+                document.getElementById("admin-laki").value = 0;
+                document.getElementById("admin-perempuan").value = 0;
+                document.getElementById("admin-balita").value = 0;
+                document.getElementById("admin-anak").value = 0;
+                document.getElementById("admin-bumil").value = 0;
+                document.getElementById("admin-disabilitas").value = 0;
+                document.getElementById("admin-lansia").value = 0;
             }
+            updatePreviewInfo();
         }
 
         function resetFormFields() {
@@ -638,13 +661,12 @@
 
                 let target = districtData[wilayahKey];
 
-                // Pastikan struktur objek sub-kategori aman (mencegah undefined error)
+                // Proteksi objek sub-kategori
                 if (!target.dewasa) target.dewasa = { laki: 0, perempuan: 0 };
                 if (!target.vulnerable) target.vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
                 if (!target.ageGeneral) target.ageGeneral = { anak: 0, dewasa: 0 };
 
                 const totalJiwaInput = laki + perempuan;
-                const totalRentanInput = balita + anak + bumil + disabilitas + lansia;
 
                 if (inputMode === "ADD") {
                     target.poskoCount = (target.poskoCount || 0) + poskoCount;
@@ -693,6 +715,7 @@
                 showToast("Terjadi kesalahan saat memproses form admin.", "error");
             }
         }
+
         function saveTickerMessage() {
             try {
                 const tickerVal = document.getElementById("ticker-input").value.trim();
@@ -719,8 +742,12 @@
             tableBody.innerHTML = "";
 
             for (const [key, val] of Object.entries(districtData)) {
-                const totalJiwa = (val.dewasa?.laki || 0) + (val.dewasa?.perempuan || 0);
-                const rentan = (val.vulnerable?.balita || 0) + (val.ageGeneral?.anak || 0) + (val.vulnerable?.bumilBusui || 0) + (val.vulnerable?.disabilitasSakit || 0) + (val.vulnerable?.lansia || 0);
+                if (!val.dewasa) val.dewasa = { laki: 0, perempuan: 0 };
+                if (!val.vulnerable) val.vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
+                if (!val.ageGeneral) val.ageGeneral = { anak: 0, dewasa: 0 };
+
+                const totalJiwa = (val.dewasa.laki || 0) + (val.dewasa.perempuan || 0);
+                const rentan = (val.vulnerable.balita || 0) + (val.ageGeneral.anak || 0) + (val.vulnerable.bumilBusui || 0) + (val.vulnerable.disabilitasSakit || 0) + (val.vulnerable.lansia || 0);
                 
                 sumJiwa += totalJiwa;
                 sumDelta += (val.deltaToday || 0);
@@ -732,10 +759,10 @@
                 tr.className = "hover:bg-slate-800/40 transition border-b border-slate-800/50";
                 tr.innerHTML = `
                     <td class="py-3 px-3 font-semibold text-white">${val.name}</td>
-                    <td class="py-3 px-3 text-right text-amber-400 font-bold">${val.poskoCount}</td>
-                    <td class="py-3 px-3 text-right text-indigo-300">${val.kk}</td>
-                    <td class="py-3 px-3 text-right text-blue-300">${val.dewasa?.laki || 0}</td>
-                    <td class="py-3 px-3 text-right text-pink-300">${val.dewasa?.perempuan || 0}</td>
+                    <td class="py-3 px-3 text-right text-amber-400 font-bold">${val.poskoCount || 0}</td>
+                    <td class="py-3 px-3 text-right text-indigo-300">${val.kk || 0}</td>
+                    <td class="py-3 px-3 text-right text-blue-300">${val.dewasa.laki || 0}</td>
+                    <td class="py-3 px-3 text-right text-pink-300">${val.dewasa.perempuan || 0}</td>
                     <td class="py-3 px-3 text-right font-bold text-white">${totalJiwa}</td>
                     <td class="py-3 px-3 text-right text-rose-300">${rentan}</td>
                     <td class="py-3 px-3 text-right text-emerald-400 font-semibold">+${val.deltaToday || 0}</td>
@@ -749,7 +776,6 @@
             }
 
             document.getElementById("admin-sum-jiwa").textContent = sumJiwa.toLocaleString("id-ID");
-            document.getElementById("admin-sum-delta.toLocaleString") ? "" : "";
             document.getElementById("admin-sum-delta").textContent = `+${sumDelta.toLocaleString("id-ID")} Hari Ini`;
             document.getElementById("admin-sum-kk").textContent = sumKK.toLocaleString("id-ID");
             document.getElementById("admin-sum-rentan").textContent = sumRentan.toLocaleString("id-ID");
