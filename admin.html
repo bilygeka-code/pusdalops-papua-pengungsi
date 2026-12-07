@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="/pusdalops-papua-pengungsi/favicon.png?v=3">
     <link rel="shortcut icon" href="/pusdalops-papua-pengungsi/favicon.png?v=3">
 
-    <title>PUSDALOPS PB - Panel Admin & Sinkronisasi Dashboard</title>
+    <title>PUSDALOPS PB - Panel Admin &amp; Sinkronisasi Dashboard</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -92,7 +92,7 @@
                             BPBD PROVINSI PAPUA
                         </h1>
                         <p class="text-xs sm:text-sm font-bold tracking-wider text-amber-400 uppercase pt-1">
-                            PUSDALOPS PB • PANEL ADMIN & SINKRONISASI DATA PENGUNGSI
+                            PUSDALOPS PB • PANEL ADMIN &amp; SINKRONISASI DATA PENGUNGSI
                         </p>
                     </div>
                 </div>
@@ -146,9 +146,9 @@
                     <span>UPDATE REALTIME:</span>
                 </div>
                 <div class="flex flex-1 flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="ticker-input" class="flex-1 bg-slate-950 text-slate-100 text-sm rounded-lg border border-slate-700 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Otomatis terisi saat penambahan pengungsi atau ketik pesan khusus...">
-                    <button onclick="saveTickerMessage()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shrink-0 cursor-pointer">
-                        Update Teks Berjalan
+                    <input type="text" id="ticker-input" readonly class="flex-1 bg-slate-950 text-slate-200 text-sm rounded-lg border border-slate-700 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums" placeholder="Otomatis mengikuti total keseluruhan semua pos...">
+                    <button type="button" onclick="saveTickerMessage(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shrink-0 cursor-pointer">
+                        Sinkronkan Teks Berjalan
                     </button>
                 </div>
             </div>
@@ -194,7 +194,7 @@
             <section class="xl:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-md space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-white">Input & Koreksi Data Pos Pengungsian</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-white">Input &amp; Koreksi Data Pos Pengungsian</h2>
                         <p class="text-xs sm:text-sm text-slate-400">Pilih mode <strong>Tambah Pengungsi Baru (+)</strong> untuk akumulasi laporan masuk atau <strong>Koreksi Total</strong> untuk mengubah angka absolut</p>
                     </div>
                     <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800 shrink-0 self-start sm:self-auto">
@@ -256,7 +256,7 @@
                             <input type="number" id="admin-remaja" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums">
                         </div>
                         <div class="space-y-1.5">
-                            <label for="admin-bumil" class="block text-xs font-semibold uppercase tracking-wider text-rose-300">Ibu Hamil & Menyusui (Khusus)</label>
+                            <label for="admin-bumil" class="block text-xs font-semibold uppercase tracking-wider text-rose-300">Ibu Hamil &amp; Menyusui (Khusus)</label>
                             <input type="number" id="admin-bumil" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500 tabular-nums">
                         </div>
                         <div class="space-y-1.5">
@@ -285,7 +285,7 @@
                                 Bersihkan Form
                             </button>
                             <button type="submit" id="submit-admin-btn" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white shadow transition cursor-pointer">
-                                Tambah & Sinkronkan ke Dashboard
+                                Tambah &amp; Sinkronkan ke Dashboard
                             </button>
                         </div>
                     </div>
@@ -299,7 +299,7 @@
                         <h2 class="text-base sm:text-lg font-bold text-white">Log Sinkronisasi</h2>
                         <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Real-Time</span>
                     </div>
-                    <p class="text-xs text-slate-400">Catatan otomatis setiap penambahan pengungsi & pembaruan dashboard</p>
+                    <p class="text-xs text-slate-400">Catatan otomatis setiap penambahan pengungsi &amp; pembaruan dashboard</p>
                 </div>
 
                 <div id="sync-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1 flex-1">
@@ -535,6 +535,20 @@
                 + (parseInt(d.lansia) || 0);
         }
 
+        function getAllDistrictsTotalJiwa() {
+            let grandTotal = 0;
+            for (const raw of Object.values(districtData)) {
+                const d = normalizeDistrictRecord(raw);
+                grandTotal += getSubTotalJiwa(d);
+            }
+            return grandTotal;
+        }
+
+        function buildTickerMessage() {
+            const totalSemuaPos = getAllDistrictsTotalJiwa();
+            return `UPDATE PUSDALOPS PB: Total ${totalSemuaPos.toLocaleString("id-ID")} jiwa pengungsi terdata di wilayah Kabupaten & Kota Jayapura. Pemantauan posko aktif berjalan real-time.`;
+        }
+
         function loadStateFromStorage() {
             try {
                 const savedData = localStorage.getItem(STORAGE_DATA_KEY);
@@ -553,12 +567,6 @@
                 if (savedLogs) {
                     syncLogs = JSON.parse(savedLogs);
                 }
-
-                const savedTicker = localStorage.getItem(STORAGE_TICKER_KEY);
-                const tickerInput = document.getElementById("ticker-input");
-                if (tickerInput && savedTicker) {
-                    tickerInput.value = savedTicker;
-                }
             } catch (e) {
                 console.error("Gagal memuat state admin:", e);
                 districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
@@ -566,6 +574,7 @@
             populateWilayahSelect();
             renderAdminTable();
             updateSummaryCards();
+            syncTickerWithTotal(false);
             renderLogs();
         }
 
@@ -688,12 +697,12 @@
             const currentDistrict = key && districtData[key] ? normalizeDistrictRecord(districtData[key]) : null;
 
             if (inputMode === "ADD") {
-                info.textContent = `Penambahan Baru: +${subJiwa} Jiwa • +${subRentan} Kelompok Rentan`;
+                info.textContent = `Penambahan Baru: +${subJiwa.toLocaleString("id-ID")} Jiwa • +${subRentan.toLocaleString("id-ID")} Kelompok Rentan`;
             } else {
                 const currentJiwa = currentDistrict ? getSubTotalJiwa(currentDistrict) : 0;
                 const selisih = subJiwa - currentJiwa;
                 const tanda = selisih >= 0 ? "+" : "";
-                info.textContent = `Total Baru: ${subJiwa} Jiwa (${tanda}${selisih}) • ${subRentan} Kelompok Rentan`;
+                info.textContent = `Total Baru: ${subJiwa.toLocaleString("id-ID")} Jiwa (${tanda}${selisih.toLocaleString("id-ID")}) • ${subRentan.toLocaleString("id-ID")} Kelompok Rentan`;
             }
         }
 
@@ -756,12 +765,10 @@
 
             saveDataToStorage();
             addLogEntry(
-                `Pembaruan data pos ${d.name} (${inputMode === "ADD" ? "Tambah" : "Koreksi Total"}, ${deltaJiwa >= 0 ? "+" : ""}${deltaJiwa} jiwa)${catatan ? " - " + catatan : ""}`
+                `Pembaruan data pos ${d.name} (${inputMode === "ADD" ? "Tambah" : "Koreksi Total"}, ${deltaJiwa >= 0 ? "+" : ""}${deltaJiwa.toLocaleString("id-ID")} jiwa)${catatan ? " - " + catatan : ""}`
             );
 
-            const tickerMsg = `UPDATE PUSDALOPS: Data ${d.name} diperbarui (${deltaJiwa >= 0 ? "+" : ""}${deltaJiwa} jiwa).`;
-            document.getElementById("ticker-input").value = tickerMsg;
-            saveTickerMessage(false);
+            syncTickerWithTotal(false);
 
             renderAdminTable();
             updateSummaryCards();
@@ -786,12 +793,13 @@
                 const subJiwa = getSubTotalJiwa(d);
                 const subRentan = getSubTotalRentan(d);
                 const delta = d.deltaToday;
+                const deltaClass = delta >= 0 ? "text-emerald-400" : "text-rose-400";
 
                 const tr = document.createElement("tr");
                 tr.className = "hover:bg-slate-800/40 transition";
                 tr.innerHTML = `
                     <td class="py-3 px-3 font-medium text-white">${d.name}</td>
-                    <td class="py-3 px-3 text-right text-slate-300">${d.poskoCount}</td>
+                    <td class="py-3 px-3 text-right text-slate-300">${d.poskoCount.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-indigo-400 font-semibold">${d.kk.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-blue-400">${d.laki.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-pink-400">${d.perempuan.toLocaleString("id-ID")}</td>
@@ -801,7 +809,7 @@
                     <td class="py-3 px-3 text-right text-emerald-400">${d.remaja.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right font-extrabold text-white">${subJiwa.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-rose-400">${subRentan.toLocaleString("id-ID")}</td>
-                    <td class="py-3 px-3 text-right text-emerald-400 font-semibold">${delta >= 0 ? '+' : ''}${delta.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right ${deltaClass} font-semibold">${delta >= 0 ? '+' : ''}${delta.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-center">
                         <button onclick="openDeleteConfirmModal('${key}')" class="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition cursor-pointer" title="Hapus Posko">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -832,6 +840,9 @@
             const deltaEl = document.getElementById("admin-sum-delta");
             if (deltaEl) {
                 deltaEl.textContent = `${maxDelta >= 0 ? '+' : ''}${maxDelta.toLocaleString("id-ID")} Hari Ini`;
+                deltaEl.className = maxDelta >= 0
+                    ? "ml-auto text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 tabular-nums"
+                    : "ml-auto text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20 tabular-nums";
             }
         }
 
@@ -866,20 +877,26 @@
             });
         }
 
-        function saveTickerMessage(showNotification = true) {
-            const val = document.getElementById("ticker-input")?.value || "";
+        function syncTickerWithTotal(showNotification = false) {
+            const msg = buildTickerMessage();
+            const tickerInput = document.getElementById("ticker-input");
+            if (tickerInput) tickerInput.value = msg;
             try {
-                localStorage.setItem(STORAGE_TICKER_KEY, val);
+                localStorage.setItem(STORAGE_TICKER_KEY, msg);
                 if (syncChannel) {
                     syncChannel.postMessage({ type: "DATA_UPDATED", timestamp: Date.now() });
                 }
                 if (showNotification) {
-                    showToast("Teks berjalan berhasil diperbarui!");
+                    showToast("Teks berjalan berhasil disinkronkan!");
                     triggerHeartbeat("Ticker Disinkronkan");
                 }
             } catch (e) {
                 console.error("Gagal menyimpan ticker:", e);
             }
+        }
+
+        function saveTickerMessage(showNotification = true) {
+            syncTickerWithTotal(showNotification);
         }
 
         function copyWhatsAppReport() {
@@ -912,7 +929,7 @@
 ━━━━━━━━━━━━━━━━━━━
 • *Total Pengungsi:* ${totalJiwa.toLocaleString("id-ID")} Jiwa
 • *Total Kepala Keluarga (KK):* ${totalKK.toLocaleString("id-ID")} KK
-• *Posko Pengungsian Aktif:* ${totalPosko} Titik Posko
+• *Posko Pengungsian Aktif:* ${totalPosko.toLocaleString("id-ID")} Titik Posko
 • *Wilayah:* Kabupaten & Kota Jayapura - Provinsi Papua
 ━━━━━━━━━━━━━━━━━━━
 👥 *RINCIAN DEMOGRAFI & KELOMPOK RENTAN*
@@ -988,6 +1005,7 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
             populateWilayahSelect();
             renderAdminTable();
             updateSummaryCards();
+            syncTickerWithTotal(false);
             closeNewDistrictModal();
             addLogEntry(`Pos pengungsian baru ditambahkan: ${name}`);
             triggerHeartbeat("Pos Ditambahkan");
@@ -1018,6 +1036,7 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
             populateWilayahSelect();
             renderAdminTable();
             updateSummaryCards();
+            syncTickerWithTotal(false);
             closeDeleteConfirmModal();
             addLogEntry(`Pos pengungsian dihapus: ${name}`);
             triggerHeartbeat("Pos Dihapus");
@@ -1042,11 +1061,18 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
             saveDataToStorage();
             renderAdminTable();
             updateSummaryCards();
+            syncTickerWithTotal(false);
             closeResetConfirmModal();
             addLogEntry("Reset semua data pengungsi menjadi 0.");
             triggerHeartbeat("Reset Data");
             showToast("Semua data berhasil direset ke 0!", "error");
         }
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === STORAGE_DATA_KEY || e.key === STORAGE_LOG_KEY || e.key === STORAGE_TICKER_KEY) {
+                reloadStateFromStorage("Sinkron storage");
+            }
+        });
 
         document.addEventListener("DOMContentLoaded", () => {
             loadStateFromStorage();
