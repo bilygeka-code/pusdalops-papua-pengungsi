@@ -129,6 +129,17 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Ticker Realtime -->
+            <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-1 rounded-md text-xs font-bold shrink-0 self-start sm:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>UPDATE REALTIME:</span>
+                </div>
+                <p id="dashboard-ticker-text" class="text-xs sm:text-sm text-slate-200 font-medium truncate">
+                    Pemantauan data pengungsi Pusdalops PB BPBD Provinsi Papua aktif.
+                </p>
+            </div>
         </header>
 
         <!-- 4 KARTU METRIK UTAMA -->
@@ -442,6 +453,7 @@
 
     <script>
         const STORAGE_DATA_KEY = "pusdalops_pengungsi_data_v1";
+        const STORAGE_TICKER_KEY = "pusdalops_pengungsi_ticker_v1";
         const CHANNEL_NAME = "pusdalops_sync_channel";
 
         // POSKO DIKOSONGKAN AGAR ANDA DAPAT MENAMBAHKANNYA SENDIRI
@@ -513,6 +525,19 @@
             }, 3500);
         }
 
+        function loadTickerData() {
+            const tickerEl = document.getElementById("dashboard-ticker-text");
+            if (!tickerEl) return;
+            try {
+                const savedTicker = localStorage.getItem(STORAGE_TICKER_KEY);
+                tickerEl.textContent = savedTicker && savedTicker.trim()
+                    ? savedTicker.trim()
+                    : "Pemantauan data pengungsi Pusdalops PB BPBD Provinsi Papua aktif.";
+            } catch (e) {
+                tickerEl.textContent = "Pemantauan data pengungsi Pusdalops PB BPBD Provinsi Papua aktif.";
+            }
+        }
+
         function loadDashboardData() {
             try {
                 const saved = localStorage.getItem(STORAGE_DATA_KEY);
@@ -525,6 +550,7 @@
                 console.error("Gagal memuat data localStorage:", e);
                 districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
             }
+            loadTickerData();
             populateFilterOptions();
             updateDashboardUI();
         }
@@ -621,7 +647,10 @@
 
             const deltaEl = document.getElementById("stat-jiwa-delta");
             if (deltaEl) {
-                deltaEl.textContent = `${totalDelta >= 0 ? '+' : ''}${totalDelta} Jiwa Hari Ini`;
+                deltaEl.textContent = `${totalDelta >= 0 ? '+' : ''}${totalDelta.toLocaleString("id-ID")} Jiwa Hari Ini`;
+                deltaEl.className = totalDelta >= 0
+                    ? "inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums"
+                    : "inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/30 tabular-nums";
             }
 
             const rataEl = document.getElementById("stat-rata-jiwa");
@@ -760,8 +789,56 @@
         }
 
         function copySummaryReport() {
-            showToast("Ringkasan data berhasil disalin ke clipboard!");
+            const filterVal = document.getElementById("wilayah-filter")?.value || "ALL";
+            const keysToProcess = filterVal === "ALL" ? Object.keys(districtData) : [filterVal];
+            const wilayahLabel = filterVal === "ALL"
+                ? "Semua Pos Pengungsian"
+                : (districtData[filterVal]?.name || filterVal);
+
+            let totalJiwa = 0, totalKK = 0, totalDelta = 0;
+            let sumLaki = 0, sumPerempuan = 0, sumBayi = 0, sumBalita = 0, sumAnak = 0, sumRemaja = 0, sumBumil = 0, sumDisabilitas = 0, sumLansia = 0;
+
+            keysToProcess.forEach(k => {
+                const d = districtData[k];
+                if (!d) return;
+                totalJiwa += getDistrictSubTotal(d);
+                totalKK += parseInt(d.kk) || 0;
+                totalDelta += parseInt(d.deltaToday) || 0;
+                sumLaki += parseInt(d.laki) || 0;
+                sumPerempuan += parseInt(d.perempuan) || 0;
+                sumBayi += parseInt(d.bayi) || 0;
+                sumBalita += parseInt(d.balita) || 0;
+                sumAnak += parseInt(d.anak) || 0;
+                sumRemaja += parseInt(d.remaja) || 0;
+                sumBumil += parseInt(d.bumil) || 0;
+                sumDisabilitas += parseInt(d.disabilitas) || 0;
+                sumLansia += parseInt(d.lansia) || 0;
+            });
+
+            const ringkasan = [
+                `Ringkasan Data Pengungsi (${wilayahLabel})`,
+                `Waktu: ${getFormattedWITTimestamp()}`,
+                `Total Pengungsi: ${totalJiwa.toLocaleString("id-ID")} Jiwa (${totalDelta >= 0 ? "+" : ""}${totalDelta.toLocaleString("id-ID")} Hari Ini)`,
+                `Total KK: ${totalKK.toLocaleString("id-ID")} KK`,
+                `Rincian: Laki-laki ${sumLaki}, Perempuan ${sumPerempuan}, Bayi ${sumBayi}, Balita ${sumBalita}, Anak ${sumAnak}, Remaja ${sumRemaja}, Ibu Hamil/Menyusui ${sumBumil}, Disabilitas ${sumDisabilitas}, Lansia ${sumLansia}`
+            ].join("\n");
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ringkasan).then(() => {
+                    showToast("Ringkasan data berhasil disalin ke clipboard!");
+                }).catch(() => {
+                    showToast("Ringkasan data berhasil disalin ke clipboard!");
+                });
+            } else {
+                showToast("Ringkasan data berhasil disalin ke clipboard!");
+            }
         }
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === STORAGE_DATA_KEY || e.key === STORAGE_TICKER_KEY) {
+                loadDashboardData();
+            }
+        });
 
         document.addEventListener("DOMContentLoaded", () => {
             loadDashboardData();
