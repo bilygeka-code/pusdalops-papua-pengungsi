@@ -116,22 +116,22 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <button onclick="openNewDistrictModal()" class="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-sky-500/40 shadow transition cursor-pointer">
+                        <button type="button" onclick="openNewDistrictModal()" class="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-sky-500/40 shadow transition cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                             <span>Tambah Pos Pengungsian</span>
                         </button>
 
                         <!-- TOMBOL LAPORAN WHATSAPP -->
-                        <button onclick="copyWhatsAppReport()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-emerald-500/40 shadow transition cursor-pointer" title="Salin Laporan Resmi ke WhatsApp">
+                        <button type="button" onclick="copyWhatsAppReport()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-emerald-500/40 shadow transition cursor-pointer" title="Salin Laporan Resmi ke WhatsApp">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                             <span>Salin Laporan WA</span>
                         </button>
 
-                        <button onclick="exportAllData()" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+                        <button type="button" onclick="exportAllData()" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
                             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <span>Ekspor JSON</span>
                         </button>
-                        <button onclick="openResetConfirmModal()" class="flex items-center justify-center gap-2 bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 text-sm font-semibold px-3.5 py-2 rounded-lg border border-rose-500/30 transition cursor-pointer">
+                        <button type="button" onclick="openResetConfirmModal()" class="flex items-center justify-center gap-2 bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 text-sm font-semibold px-3.5 py-2 rounded-lg border border-rose-500/30 transition cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                             <span>Reset ke 0</span>
                         </button>
@@ -353,10 +353,10 @@
                     Apakah Anda yakin ingin menghapus pos pengungsian ini dari daftar?
                 </p>
                 <div class="flex justify-end gap-2.5">
-                    <button onclick="closeDeleteConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+                    <button type="button" onclick="closeDeleteConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
                         Tidak
                     </button>
-                    <button id="confirm-delete-btn" onclick="executeDeleteDistrict()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition cursor-pointer">
+                    <button type="button" id="confirm-delete-btn" onclick="executeDeleteDistrict()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition cursor-pointer">
                         Ya
                     </button>
                 </div>
@@ -369,14 +369,14 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
                 <h3 class="text-base font-bold text-white">Tambah Pos Pengungsian Baru</h3>
-                <button onclick="closeNewDistrictModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">
+                <button type="button" onclick="closeNewDistrictModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <form onsubmit="handleAddNewDistrict(event)" class="p-6 space-y-4">
                 <div class="space-y-1.5">
                     <label for="new-district-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Nama Pos / Distrik Pengungsian</label>
-                    <input type="text" id="new-district-name" required placeholder="Contoh: Distrik Heram" class="w-full bg-slate-800 text-slate-100 text-sm rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <input type="text" id="new-district-name" required placeholder="Contoh: Gedung Tongkonan Kotaraja" class="w-full bg-slate-800 text-slate-100 text-sm rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
                 </div>
                 <div class="space-y-1.5">
                     <label for="new-district-posko" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Jumlah Titik Posko Awal</label>
@@ -405,10 +405,10 @@
                     Seluruh data pengungsi, KK, titik posko, kelompok rentan, dan teks berjalan akan direset kembali menjadi <strong>0</strong> dan langsung disinkronkan ke Dashboard Utama.
                 </p>
                 <div class="flex justify-end gap-2.5">
-                    <button onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+                    <button type="button" onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
                         Batal
                     </button>
-                    <button onclick="executeResetData()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition cursor-pointer">
+                    <button type="button" onclick="executeResetData()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition cursor-pointer">
                         Ya, Reset ke 0
                     </button>
                 </div>
@@ -420,6 +420,7 @@
         const STORAGE_DATA_KEY = "pusdalops_pengungsi_data_v1";
         const STORAGE_TICKER_KEY = "pusdalops_pengungsi_ticker_v1";
         const STORAGE_LOG_KEY = "pusdalops_pengungsi_logs_v1";
+        const STORAGE_NOTE_KEY = "pusdalops_pengungsi_note_v1";
         const CHANNEL_NAME = "pusdalops_sync_channel";
 
         const DEFAULT_DISTRICTS = {
@@ -436,7 +437,8 @@
                 remaja: 0,
                 bumil: 0,
                 disabilitas: 0,
-                lansia: 0
+                lansia: 0,
+                lastNote: ""
             }
         };
 
@@ -459,15 +461,58 @@
         let inputMode = "ADD";
         let pendingDeleteKey = null;
 
+        function safeNonNegativeInt(val) {
+            const parsed = parseInt(val, 10);
+            return Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
         function getFormattedWITTimestamp() {
             try {
                 const now = new Date();
                 const dayName = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jayapura", weekday: "long" }).format(now);
                 const dateNum = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jayapura", day: "numeric", month: "long", year: "numeric" }).format(now);
-                const timeNum = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jayapura", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now).replace(/\./g, ':');
+                const timeNum = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jayapura", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now).replace(/\./g, ":");
                 return `${dayName}, ${dateNum} pukul ${timeNum} WIT`;
             } catch (e) {
-                return new Date().toLocaleString();
+                return new Date().toLocaleString("id-ID");
+            }
+        }
+
+        function getFormattedWITDate() {
+            try {
+                const now = new Date();
+                return new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }).format(now);
+            } catch (e) {
+                return new Date().toLocaleDateString("id-ID");
+            }
+        }
+
+        function getFormattedWITTime() {
+            try {
+                const now = new Date();
+                const timeStr = new Intl.DateTimeFormat("id-ID", {
+                    timeZone: "Asia/Jayapura",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                }).format(now).replace(/\./g, ":");
+                return `${timeStr} WIT`;
+            } catch (e) {
+                return new Date().toLocaleTimeString("id-ID");
             }
         }
 
@@ -480,13 +525,14 @@
 
         function showToast(message, type = "success") {
             const container = document.getElementById("toast-container");
+            if (!container) return;
             const toast = document.createElement("div");
             toast.className = `px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold transition-all transform translate-y-2 opacity-0 pointer-events-auto flex items-center gap-2.5 ${
                 type === "success"
                     ? "bg-slate-900 border-emerald-500/40 text-emerald-300"
                     : "bg-slate-900 border-rose-500/40 text-rose-300"
             }`;
-            toast.innerHTML = `<svg class="w-5 h-5 shrink-0 ${type === "success" ? "text-emerald-400" : "text-rose-400"}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === "success" ? "M5 13l4 4L19 7" : "M6 18L18 6M6 6l12 12"}"></path></svg><span>${message}</span>`;
+            toast.innerHTML = `<svg class="w-5 h-5 shrink-0 ${type === "success" ? "text-emerald-400" : "text-rose-400"}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === "success" ? "M5 13l4 4L19 7" : "M6 18L18 6M6 6l12 12"}"></path></svg><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.classList.remove("translate-y-2", "opacity-0"), 10);
             setTimeout(() => {
@@ -496,43 +542,45 @@
         }
 
         function normalizeDistrictRecord(d) {
+            const src = d && typeof d === "object" ? d : {};
             return {
-                name: d.name || "Posko Pengungsian",
-                poskoCount: parseInt(d.poskoCount) || 0,
-                deltaToday: parseInt(d.deltaToday) || 0,
-                kk: parseInt(d.kk) || 0,
-                laki: parseInt(d.laki) || 0,
-                perempuan: parseInt(d.perempuan) || 0,
-                bayi: parseInt(d.bayi) || 0,
-                balita: parseInt(d.balita) || 0,
-                anak: parseInt(d.anak) || 0,
-                remaja: parseInt(d.remaja) || 0,
-                bumil: parseInt(d.bumil) || 0,
-                disabilitas: parseInt(d.disabilitas) || 0,
-                lansia: parseInt(d.lansia) || 0
+                name: String(src.name || "Posko Pengungsian").trim() || "Posko Pengungsian",
+                poskoCount: safeNonNegativeInt(src.poskoCount),
+                deltaToday: parseInt(src.deltaToday, 10) || 0,
+                kk: safeNonNegativeInt(src.kk),
+                laki: safeNonNegativeInt(src.laki),
+                perempuan: safeNonNegativeInt(src.perempuan),
+                bayi: safeNonNegativeInt(src.bayi),
+                balita: safeNonNegativeInt(src.balita),
+                anak: safeNonNegativeInt(src.anak),
+                remaja: safeNonNegativeInt(src.remaja),
+                bumil: safeNonNegativeInt(src.bumil),
+                disabilitas: safeNonNegativeInt(src.disabilitas),
+                lansia: safeNonNegativeInt(src.lansia),
+                lastNote: String(src.lastNote || "").trim()
             };
         }
 
         // Ibu Hamil & Menyusui (bumil) tidak dihitung ke dalam total jiwa pengungsi
         function getSubTotalJiwa(d) {
-            return (parseInt(d.laki) || 0)
-                + (parseInt(d.perempuan) || 0)
-                + (parseInt(d.bayi) || 0)
-                + (parseInt(d.balita) || 0)
-                + (parseInt(d.anak) || 0)
-                + (parseInt(d.remaja) || 0)
-                + (parseInt(d.disabilitas) || 0)
-                + (parseInt(d.lansia) || 0);
+            return safeNonNegativeInt(d.laki)
+                + safeNonNegativeInt(d.perempuan)
+                + safeNonNegativeInt(d.bayi)
+                + safeNonNegativeInt(d.balita)
+                + safeNonNegativeInt(d.anak)
+                + safeNonNegativeInt(d.remaja)
+                + safeNonNegativeInt(d.disabilitas)
+                + safeNonNegativeInt(d.lansia);
         }
 
         function getSubTotalRentan(d) {
-            return (parseInt(d.bayi) || 0)
-                + (parseInt(d.balita) || 0)
-                + (parseInt(d.anak) || 0)
-                + (parseInt(d.remaja) || 0)
-                + (parseInt(d.bumil) || 0)
-                + (parseInt(d.disabilitas) || 0)
-                + (parseInt(d.lansia) || 0);
+            return safeNonNegativeInt(d.bayi)
+                + safeNonNegativeInt(d.balita)
+                + safeNonNegativeInt(d.anak)
+                + safeNonNegativeInt(d.remaja)
+                + safeNonNegativeInt(d.bumil)
+                + safeNonNegativeInt(d.disabilitas)
+                + safeNonNegativeInt(d.lansia);
         }
 
         function getAllDistrictsTotalJiwa() {
@@ -542,6 +590,19 @@
                 grandTotal += getSubTotalJiwa(d);
             }
             return grandTotal;
+        }
+
+        function getLocationJiwaByKeyword(keywords) {
+            let total = 0;
+            for (const raw of Object.values(districtData)) {
+                const d = normalizeDistrictRecord(raw);
+                const normalizedName = (d.name || "").toLowerCase();
+                const matched = keywords.some(kw => normalizedName.includes(kw.toLowerCase()));
+                if (matched) {
+                    total += getSubTotalJiwa(d);
+                }
+            }
+            return total;
         }
 
         function buildTickerMessage() {
@@ -555,8 +616,13 @@
                 if (savedData) {
                     const parsed = JSON.parse(savedData);
                     districtData = {};
-                    for (const [k, v] of Object.entries(parsed)) {
-                        districtData[k] = normalizeDistrictRecord(v);
+                    if (parsed && typeof parsed === "object") {
+                        for (const [k, v] of Object.entries(parsed)) {
+                            districtData[k] = normalizeDistrictRecord(v);
+                        }
+                    }
+                    if (Object.keys(districtData).length === 0) {
+                        districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
                     }
                 } else {
                     districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
@@ -565,11 +631,15 @@
 
                 const savedLogs = localStorage.getItem(STORAGE_LOG_KEY);
                 if (savedLogs) {
-                    syncLogs = JSON.parse(savedLogs);
+                    const parsedLogs = JSON.parse(savedLogs);
+                    syncLogs = Array.isArray(parsedLogs) ? parsedLogs : [];
+                } else {
+                    syncLogs = [];
                 }
             } catch (e) {
                 console.error("Gagal memuat state admin:", e);
                 districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
+                syncLogs = [];
             }
             populateWilayahSelect();
             renderAdminTable();
@@ -595,10 +665,24 @@
             }
         }
 
+        function saveOfficerNote(districtName, noteText) {
+            if (!noteText) return;
+            try {
+                const payload = {
+                    districtName: districtName,
+                    note: noteText,
+                    updatedAt: getFormattedWITTimestamp()
+                };
+                localStorage.setItem(STORAGE_NOTE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                console.warn("Gagal menyimpan catatan petugas:", e);
+            }
+        }
+
         function triggerHeartbeat(msg = "Sinkronisasi Berhasil") {
             const hb = document.getElementById("sync-heartbeat");
             if (!hb) return;
-            hb.textContent = `${msg} (${new Date().toLocaleTimeString()})`;
+            hb.textContent = `${msg} (${new Date().toLocaleTimeString("id-ID")})`;
             hb.className = "text-xs font-medium text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/30 transition-all";
             setTimeout(() => {
                 hb.textContent = "Siap Sinkronisasi";
@@ -624,12 +708,12 @@
         }
 
         function setInputMode(mode) {
-            inputMode = mode;
+            inputMode = mode === "SET" ? "SET" : "ADD";
             const addBtn = document.getElementById("mode-add-btn");
             const setBtn = document.getElementById("mode-set-btn");
             const submitBtn = document.getElementById("submit-admin-btn");
 
-            if (mode === "ADD") {
+            if (inputMode === "ADD") {
                 addBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold bg-emerald-600 text-white transition cursor-pointer";
                 setBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer";
                 submitBtn.textContent = "Tambah & Sinkronkan ke Dashboard";
@@ -677,15 +761,15 @@
         }
 
         function updateFormPreview() {
-            const l = parseInt(document.getElementById("admin-laki")?.value) || 0;
-            const p = parseInt(document.getElementById("admin-perempuan")?.value) || 0;
-            const by = parseInt(document.getElementById("admin-bayi")?.value) || 0;
-            const ba = parseInt(document.getElementById("admin-balita")?.value) || 0;
-            const an = parseInt(document.getElementById("admin-anak")?.value) || 0;
-            const rm = parseInt(document.getElementById("admin-remaja")?.value) || 0;
-            const bm = parseInt(document.getElementById("admin-bumil")?.value) || 0;
-            const di = parseInt(document.getElementById("admin-disabilitas")?.value) || 0;
-            const la = parseInt(document.getElementById("admin-lansia")?.value) || 0;
+            const l = safeNonNegativeInt(document.getElementById("admin-laki")?.value);
+            const p = safeNonNegativeInt(document.getElementById("admin-perempuan")?.value);
+            const by = safeNonNegativeInt(document.getElementById("admin-bayi")?.value);
+            const ba = safeNonNegativeInt(document.getElementById("admin-balita")?.value);
+            const an = safeNonNegativeInt(document.getElementById("admin-anak")?.value);
+            const rm = safeNonNegativeInt(document.getElementById("admin-remaja")?.value);
+            const bm = safeNonNegativeInt(document.getElementById("admin-bumil")?.value);
+            const di = safeNonNegativeInt(document.getElementById("admin-disabilitas")?.value);
+            const la = safeNonNegativeInt(document.getElementById("admin-lansia")?.value);
 
             const subJiwa = l + p + by + ba + an + rm + di + la;
             const subRentan = by + ba + an + rm + bm + di + la;
@@ -715,17 +799,17 @@
             const key = document.getElementById("admin-wilayah").value;
             if (!districtData[key]) return;
 
-            const posko = parseInt(document.getElementById("admin-posko").value) || 0;
-            const kk = parseInt(document.getElementById("admin-kk").value) || 0;
-            const laki = parseInt(document.getElementById("admin-laki").value) || 0;
-            const perempuan = parseInt(document.getElementById("admin-perempuan").value) || 0;
-            const bayi = parseInt(document.getElementById("admin-bayi").value) || 0;
-            const balita = parseInt(document.getElementById("admin-balita").value) || 0;
-            const anak = parseInt(document.getElementById("admin-anak").value) || 0;
-            const remaja = parseInt(document.getElementById("admin-remaja").value) || 0;
-            const bumil = parseInt(document.getElementById("admin-bumil").value) || 0;
-            const disabilitas = parseInt(document.getElementById("admin-disabilitas").value) || 0;
-            const lansia = parseInt(document.getElementById("admin-lansia").value) || 0;
+            const posko = safeNonNegativeInt(document.getElementById("admin-posko").value);
+            const kk = safeNonNegativeInt(document.getElementById("admin-kk").value);
+            const laki = safeNonNegativeInt(document.getElementById("admin-laki").value);
+            const perempuan = safeNonNegativeInt(document.getElementById("admin-perempuan").value);
+            const bayi = safeNonNegativeInt(document.getElementById("admin-bayi").value);
+            const balita = safeNonNegativeInt(document.getElementById("admin-balita").value);
+            const anak = safeNonNegativeInt(document.getElementById("admin-anak").value);
+            const remaja = safeNonNegativeInt(document.getElementById("admin-remaja").value);
+            const bumil = safeNonNegativeInt(document.getElementById("admin-bumil").value);
+            const disabilitas = safeNonNegativeInt(document.getElementById("admin-disabilitas").value);
+            const lansia = safeNonNegativeInt(document.getElementById("admin-lansia").value);
             const catatan = document.getElementById("admin-catatan").value.trim();
 
             const d = normalizeDistrictRecord(districtData[key]);
@@ -757,17 +841,21 @@
                 d.lansia = lansia;
             }
 
+            if (catatan) {
+                d.lastNote = catatan;
+                saveOfficerNote(d.name, catatan);
+            }
+
             const newJiwa = getSubTotalJiwa(d);
             const deltaJiwa = newJiwa - oldJiwa;
-            d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
+            d.deltaToday = (parseInt(d.deltaToday, 10) || 0) + deltaJiwa;
 
             districtData[key] = d;
 
-            saveDataToStorage();
             addLogEntry(
                 `Pembaruan data pos ${d.name} (${inputMode === "ADD" ? "Tambah" : "Koreksi Total"}, ${deltaJiwa >= 0 ? "+" : ""}${deltaJiwa.toLocaleString("id-ID")} jiwa)${catatan ? " - " + catatan : ""}`
             );
-
+            saveDataToStorage();
             syncTickerWithTotal(false);
 
             renderAdminTable();
@@ -798,7 +886,7 @@
                 const tr = document.createElement("tr");
                 tr.className = "hover:bg-slate-800/40 transition";
                 tr.innerHTML = `
-                    <td class="py-3 px-3 font-medium text-white">${d.name}</td>
+                    <td class="py-3 px-3 font-medium text-white">${escapeHtml(d.name)}</td>
                     <td class="py-3 px-3 text-right text-slate-300">${d.poskoCount.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-indigo-400 font-semibold">${d.kk.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-blue-400">${d.laki.toLocaleString("id-ID")}</td>
@@ -809,9 +897,9 @@
                     <td class="py-3 px-3 text-right text-emerald-400">${d.remaja.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right font-extrabold text-white">${subJiwa.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-rose-400">${subRentan.toLocaleString("id-ID")}</td>
-                    <td class="py-3 px-3 text-right ${deltaClass} font-semibold">${delta >= 0 ? '+' : ''}${delta.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right ${deltaClass} font-semibold">${delta >= 0 ? "+" : ""}${delta.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-center">
-                        <button onclick="openDeleteConfirmModal('${key}')" class="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition cursor-pointer" title="Hapus Posko">
+                        <button type="button" onclick="openDeleteConfirmModal('${escapeHtml(key)}')" class="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition cursor-pointer" title="Hapus Posko">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                         </button>
                     </td>
@@ -839,7 +927,7 @@
 
             const deltaEl = document.getElementById("admin-sum-delta");
             if (deltaEl) {
-                deltaEl.textContent = `${maxDelta >= 0 ? '+' : ''}${maxDelta.toLocaleString("id-ID")} Hari Ini`;
+                deltaEl.textContent = `${maxDelta >= 0 ? "+" : ""}${maxDelta.toLocaleString("id-ID")} Hari Ini`;
                 deltaEl.className = maxDelta >= 0
                     ? "ml-auto text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 tabular-nums"
                     : "ml-auto text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20 tabular-nums";
@@ -869,9 +957,9 @@
                 item.innerHTML = `
                     <div class="flex items-center justify-between text-slate-400 font-mono">
                         <span class="text-emerald-400 font-semibold">SYNC OK</span>
-                        <span>${log.time}</span>
+                        <span>${escapeHtml(log.time)}</span>
                     </div>
-                    <p class="text-slate-200">${log.text}</p>
+                    <p class="text-slate-200">${escapeHtml(log.text)}</p>
                 `;
                 container.appendChild(item);
             });
@@ -900,65 +988,73 @@
         }
 
         function copyWhatsAppReport() {
-            let totalJiwa = 0, totalKK = 0, totalPosko = 0;
-            let sumLaki = 0, sumPerempuan = 0, sumBayi = 0, sumBalita = 0, sumAnak = 0, sumRemaja = 0, sumBumil = 0, sumDisabilitas = 0, sumLansia = 0;
+            const totalJiwa = getAllDistrictsTotalJiwa();
+            const tongkonanJiwa = getLocationJiwaByKeyword(["tongkonan", "kotaraja"]);
+            const tabitaJiwa = getLocationJiwaByKeyword(["tabita", "sentani"]);
+            const dinsosJiwa = getLocationJiwaByKeyword(["dinsos"]);
 
-            for (const raw of Object.values(districtData)) {
-                const d = normalizeDistrictRecord(raw);
-                totalJiwa += getSubTotalJiwa(d);
-                totalKK += d.kk;
-                totalPosko += d.poskoCount;
+            const tanggalWIT = getFormattedWITDate();
+            const waktuWIT = getFormattedWITTime();
 
-                sumLaki += d.laki;
-                sumPerempuan += d.perempuan;
-                sumBayi += d.bayi;
-                sumBalita += d.balita;
-                sumAnak += d.anak;
-                sumRemaja += d.remaja;
-                sumBumil += d.bumil;
-                sumDisabilitas += d.disabilitas;
-                sumLansia += d.lansia;
+            const reportText = `UPDATE LAPORAN KEJADIAN PENGUNGSIAN AKIBAT KONFLIK SOSIAL
+Pusdalops BPBD Provinsi Papua
+
+Kepada Yth.:
+1. Kepala BNPB 
+2. Gubernur Provinsi Papua 
+3. Sekda Provinsi Papua (Ka. BPBD Ex-Officio) 
+4. Kalaksa BPBD Provinsi Papua 
+
+📅 Tanggal: ${tanggalWIT}
+🕔 Waktu: ${waktuWIT}
+📍 Lokasi: Gedung Tongkonan Kotaraja, Gedung Tabita Sentani, Dinsos Provinsi Papua
+
+I. Pengungsi merupakan warga yang berasal dari Provinsi Papua Pegunungan dan saat ini berada di Provinsi Papua.
+
+II. Update Jumlah Pengungsi: *${totalJiwa.toLocaleString("id-ID")}* Jiwa
+1. Gedung Tongkonan Kotaraja: *${tongkonanJiwa.toLocaleString("id-ID")}* Jiwa
+2. Gedung Tabita Sentani: *${tabitaJiwa.toLocaleString("id-ID")}* Jiwa
+3. Gedung Dinsos Provinsi Papua: *${dinsosJiwa.toLocaleString("id-ID")}* Jiwa
+
+III. Kebutuhan mendesak:
+1. 
+2. 
+3. 
+
+Mengetahui,
+Manager Pusdalops 
+SUPANTO, S.E., M.Si.
+
+NB:
+Data bersifat sementara dan akan diperbarui sesuai perkembangan informasi serta hasil pendataan di lapangan.`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(reportText).then(() => {
+                    showToast("Format laporan WhatsApp berhasil disalin!");
+                    triggerHeartbeat("Laporan WA Disalin");
+                }).catch(() => {
+                    fallbackCopyWAReport(reportText);
+                });
+            } else {
+                fallbackCopyWAReport(reportText);
             }
+        }
 
-            const reportText = `🚨 *LAPORAN HARIAN / SITUASI DARURAT PENGUNGSIAN*
-📍 *PUSDALOPS PB BPBD PROVINSI PAPUA*
-📅 *Waktu:* ${getFormattedWITTimestamp()}
-
-━━━━━━━━━━━━━━━━━━━
-📊 *REKAPITULASI TOTAL PENGUNGSI*
-━━━━━━━━━━━━━━━━━━━
-• *Total Pengungsi:* ${totalJiwa.toLocaleString("id-ID")} Jiwa
-• *Total Kepala Keluarga (KK):* ${totalKK.toLocaleString("id-ID")} KK
-• *Posko Pengungsian Aktif:* ${totalPosko.toLocaleString("id-ID")} Titik Posko
-• *Wilayah:* Kabupaten & Kota Jayapura - Provinsi Papua
-━━━━━━━━━━━━━━━━━━━
-👥 *RINCIAN DEMOGRAFI & KELOMPOK RENTAN*
-━━━━━━━━━━━━━━━━━━━
-• *Laki-Laki (18-59 Thn):* ${sumLaki.toLocaleString("id-ID")} Jiwa
-• *Perempuan (18-59 Thn):* ${sumPerempuan.toLocaleString("id-ID")} Jiwa
-• *Bayi (0-11 Bulan):* ${sumBayi.toLocaleString("id-ID")} Jiwa
-• *Balita (12-59 Bulan):* ${sumBalita.toLocaleString("id-ID")} Jiwa
-• *Anak-anak (5-12 Thn):* ${sumAnak.toLocaleString("id-ID")} Jiwa
-• *Remaja (13-17 Thn):* ${sumRemaja.toLocaleString("id-ID")} Jiwa
-• *Ibu Hamil & Menyusui (Khusus):* ${sumBumil.toLocaleString("id-ID")} Jiwa
-• *Disabilitas (Khusus):* ${sumDisabilitas.toLocaleString("id-ID")} Jiwa
-• *Lansia (60+ Thn):* ${sumLansia.toLocaleString("id-ID")} Jiwa
-━━━━━━━━━━━━━━━━━━━
-📌 *KEBUTUHAN MENDESAK*
-━━━━━━━━━━━━━━━━━━━
-•
-•
-
-- Situasi pemantauan pos pengungsian terpantau aman dan terkendali.
-_Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
-
-            navigator.clipboard.writeText(reportText).then(() => {
-                showToast("Format laporan WhatsApp berhasil disalin!");
-                triggerHeartbeat("Laporan WA Disalin");
-            }).catch(err => {
-                console.error("Gagal menyalin:", err);
-                showToast("Gagal menyalin laporan", "error");
-            });
+        function fallbackCopyWAReport(text) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.top = "-9999px";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+            } catch (e) {
+                console.warn("Fallback copy WA gagal:", e);
+            }
+            textarea.remove();
+            showToast("Format laporan WhatsApp berhasil disalin!");
+            triggerHeartbeat("Laporan WA Disalin");
         }
 
         function exportAllData() {
@@ -968,7 +1064,7 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
                 syncLogs: syncLogs
             };
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataObj, null, 2));
-            const dlAnchor = document.createElement('a');
+            const dlAnchor = document.createElement("a");
             dlAnchor.setAttribute("href", dataStr);
             dlAnchor.setAttribute("download", `pusdalops_backup_pengungsi_${Date.now()}.json`);
             document.body.appendChild(dlAnchor);
@@ -990,24 +1086,28 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
         function handleAddNewDistrict(e) {
             e.preventDefault();
             const name = document.getElementById("new-district-name").value.trim();
-            const poskoCount = parseInt(document.getElementById("new-district-posko").value) || 0;
+            const poskoCount = safeNonNegativeInt(document.getElementById("new-district-posko").value);
 
             if (!name) return;
 
-            const key = name.toUpperCase().replace(/[^A-Z0-9]/g, "_") + "_" + Math.floor(Math.random() * 1000);
+            const baseKey = name.toUpperCase().replace(/[^A-Z0-9]/g, "_") || "POSKO";
+            let key = `${baseKey}_${Math.floor(Math.random() * 1000)}`;
+            while (districtData[key]) {
+                key = `${baseKey}_${Math.floor(Math.random() * 10000)}`;
+            }
 
             districtData[key] = normalizeDistrictRecord({
                 name: name,
                 poskoCount: poskoCount
             });
 
+            addLogEntry(`Pos pengungsian baru ditambahkan: ${name}`);
             saveDataToStorage();
             populateWilayahSelect();
             renderAdminTable();
             updateSummaryCards();
             syncTickerWithTotal(false);
             closeNewDistrictModal();
-            addLogEntry(`Pos pengungsian baru ditambahkan: ${name}`);
             triggerHeartbeat("Pos Ditambahkan");
             showToast(`Pos "${name}" berhasil ditambahkan!`);
         }
@@ -1017,7 +1117,7 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
             const d = districtData[key];
             const textEl = document.getElementById("delete-modal-text");
             if (textEl && d) {
-                textEl.innerHTML = `Apakah Anda yakin ingin menghapus pos pengungsian <strong>${d.name}</strong> dari daftar?`;
+                textEl.innerHTML = `Apakah Anda yakin ingin menghapus pos pengungsian <strong>${escapeHtml(d.name)}</strong> dari daftar?`;
             }
             document.getElementById("deleteConfirmModal")?.classList.remove("hidden");
         }
@@ -1032,13 +1132,17 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
             const name = districtData[pendingDeleteKey].name;
             delete districtData[pendingDeleteKey];
 
+            if (Object.keys(districtData).length === 0) {
+                districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
+            }
+
+            addLogEntry(`Pos pengungsian dihapus: ${name}`);
             saveDataToStorage();
             populateWilayahSelect();
             renderAdminTable();
             updateSummaryCards();
             syncTickerWithTotal(false);
             closeDeleteConfirmModal();
-            addLogEntry(`Pos pengungsian dihapus: ${name}`);
             triggerHeartbeat("Pos Dihapus");
             showToast(`Pos "${name}" berhasil dihapus!`, "error");
         }
@@ -1058,12 +1162,13 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
                 });
             }
 
+            addLogEntry("Reset semua data pengungsi menjadi 0.");
             saveDataToStorage();
+            populateWilayahSelect();
             renderAdminTable();
             updateSummaryCards();
             syncTickerWithTotal(false);
             closeResetConfirmModal();
-            addLogEntry("Reset semua data pengungsi menjadi 0.");
             triggerHeartbeat("Reset Data");
             showToast("Semua data berhasil direset ke 0!", "error");
         }
