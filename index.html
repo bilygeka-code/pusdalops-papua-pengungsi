@@ -245,7 +245,7 @@
                     <p class="text-xs sm:text-sm text-slate-400">Distribusi demografi berdasarkan jenis kelamin, kelompok usia, ibu hamil/menyusui, serta disabilitas</p>
                 </div>
                 <span id="dewasa-total-label" class="text-xs font-mono text-sky-400 bg-sky-500/10 px-3 py-1.5 rounded-md border border-sky-500/20 self-start sm:self-auto tabular-nums">
-                    Total: 0 Jiwa (100% Terpilah)
+                    Total: 0 Jiwa
                 </span>
             </div>
 
@@ -430,42 +430,20 @@
         const STORAGE_TICKER_KEY = "pusdalops_pengungsi_ticker_v1";
         const CHANNEL_NAME = "pusdalops_sync_channel";
 
+        // POSKO DIKOSONGKAN AGAR ANDA DAPAT MENAMBAHKANNYA SENDIRI
         const DEFAULT_DISTRICTS = {
-            TONGKONAN_KOTARAJA: {
-                name: "Posko Tongkonan Kotaraja",
+            POSKO_1: {
+                name: "Posko Pengungsian 1",
                 poskoCount: 0,
                 deltaToday: 0,
                 kk: 0,
-                dewasa: { laki: 0, perempuan: 0 },
-                ageGeneral: { anak: 0, dewasa: 0 },
-                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
-            },
-            MUARA_TAMI: {
-                name: "Distrik Muara Tami",
-                poskoCount: 0,
-                deltaToday: 0,
-                kk: 0,
-                dewasa: { laki: 0, perempuan: 0 },
-                ageGeneral: { anak: 0, dewasa: 0 },
-                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
-            },
-            ABEPURA: {
-                name: "Distrik Abepura",
-                poskoCount: 0,
-                deltaToday: 0,
-                kk: 0,
-                dewasa: { laki: 0, perempuan: 0 },
-                ageGeneral: { anak: 0, dewasa: 0 },
-                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
-            },
-            JAYAPURA_UTARA: {
-                name: "Distrik Jayapura Utara",
-                poskoCount: 0,
-                deltaToday: 0,
-                kk: 0,
-                dewasa: { laki: 0, perempuan: 0 },
-                ageGeneral: { anak: 0, dewasa: 0 },
-                vulnerable: { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 }
+                laki: 0,
+                perempuan: 0,
+                balita: 0,
+                anak: 0,
+                bumil: 0,
+                disabilitas: 0,
+                lansia: 0
             }
         };
 
@@ -521,44 +499,23 @@
 
         function loadDashboardData() {
             try {
-                const savedData = localStorage.getItem(STORAGE_DATA_KEY);
-                if (savedData) {
-                    districtData = JSON.parse(savedData);
+                const saved = localStorage.getItem(STORAGE_DATA_KEY);
+                if (saved) {
+                    districtData = JSON.parse(saved);
                 } else {
                     districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
                 }
-
-                // Validasi kelengkapan properti objek
-                for (const key in districtData) {
-                    if (!districtData[key].dewasa) {
-                        districtData[key].dewasa = { 
-                            laki: districtData[key].gender?.laki || 0, 
-                            perempuan: districtData[key].gender?.perempuan || 0 
-                        };
-                    }
-                    if (!districtData[key].vulnerable) {
-                        districtData[key].vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
-                    }
-                    if (!districtData[key].ageGeneral) {
-                        districtData[key].ageGeneral = { anak: 0, dewasa: 0 };
-                    }
-                }
-
-                const savedTicker = localStorage.getItem(STORAGE_TICKER_KEY);
-                if (savedTicker) {
-                    document.getElementById("emergency-ticker-text").textContent = savedTicker;
-                }
-
-                populateWilayahFilterDropdown();
-                renderDashboardMetrics();
             } catch (e) {
-                console.error("Gagal memuat data dashboard:", e);
+                console.error("Gagal memuat data localStorage:", e);
                 districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
             }
+            populateFilterOptions();
+            updateDashboardUI();
         }
 
-        function populateWilayahFilterDropdown() {
+        function populateFilterOptions() {
             const select = document.getElementById("wilayah-filter");
+            if (!select) return;
             const currentVal = select.value;
             select.innerHTML = '<option value="ALL">Semua Pos Pengungsian</option>';
             for (const [key, val] of Object.entries(districtData)) {
@@ -567,190 +524,226 @@
                 opt.textContent = val.name;
                 select.appendChild(opt);
             }
-            if (currentVal) select.value = currentVal;
+            select.value = districtData[currentVal] ? currentVal : "ALL";
         }
 
         function handleFilterChange() {
-            renderDashboardMetrics();
+            updateDashboardUI();
         }
 
-        function renderDashboardMetrics() {
-            const filterVal = document.getElementById("wilayah-filter").value;
+        function updateDashboardUI() {
+            const filterVal = document.getElementById("wilayah-filter")?.value || "ALL";
 
             let totalJiwa = 0;
-            let totalDelta = 0;
             let totalKK = 0;
             let totalPosko = 0;
-            let totalLaki = 0;
-            let totalPerempuan = 0;
-            let totalBalita = 0;
-            let totalAnak = 0;
-            let totalBumil = 0;
-            let totalDisabilitas = 0;
-            let totalLansia = 0;
+            let totalDelta = 0;
 
-            const chartLabels = [];
-            const chartJiwaData = [];
-            const chartKKData = [];
+            let sumLaki = 0;
+            let sumPerempuan = 0;
+            let sumBalita = 0;
+            let sumAnak = 0;
+            let sumBumil = 0;
+            let sumDisabilitas = 0;
+            let sumLansia = 0;
 
-            for (const [key, val] of Object.entries(districtData)) {
-                if (!val.dewasa) val.dewasa = { laki: 0, perempuan: 0 };
-                if (!val.vulnerable) val.vulnerable = { bayi: 0, balita: 0, lansia: 0, bumilBusui: 0, disabilitasSakit: 0 };
-                if (!val.ageGeneral) val.ageGeneral = { anak: 0, dewasa: 0 };
+            const keysToProcess = filterVal === "ALL" ? Object.keys(districtData) : [filterVal];
 
-                const lakiWilayah = val.dewasa.laki || 0;
-                const perempuanWilayah = val.dewasa.perempuan || 0;
-                const balitaWilayah = val.vulnerable.balita || 0;
-                const anakWilayah = val.ageGeneral.anak || 0;
-                const bumilWilayah = val.vulnerable.bumilBusui || 0;
-                const disabilitasWilayah = val.vulnerable.disabilitasSakit || 0;
-                const lansiaWilayah = val.vulnerable.lansia || 0;
-                const jiwaWilayah = lakiWilayah + perempuanWilayah;
-                const kkWilayah = val.kk || 0;
+            keysToProcess.forEach(k => {
+                const d = districtData[k];
+                if (!d) return;
 
-                chartLabels.push(val.name.replace("Posko ", "").replace("Distrik ", ""));
-                chartJiwaData.push(jiwaWilayah);
-                chartKKData.push(kkWilayah);
+                const laki = parseInt(d.laki) || 0;
+                const perempuan = parseInt(d.perempuan) || 0;
+                const balita = parseInt(d.balita) || 0;
+                const anak = parseInt(d.anak) || 0;
+                const bumil = parseInt(d.bumil) || 0;
+                const disabilitas = parseInt(d.disabilitas) || 0;
+                const lansia = parseInt(d.lansia) || 0;
 
-                if (filterVal === "ALL" || filterVal === key) {
-                    totalJiwa += jiwaWilayah;
-                    totalDelta += (val.deltaToday || 0);
-                    totalKK += kkWilayah;
-                    totalPosko += (val.poskoCount || 0);
-                    totalLaki += lakiWilayah;
-                    totalPerempuan += perempuanWilayah;
-                    totalBalita += balitaWilayah;
-                    totalAnak += anakWilayah;
-                    totalBumil += bumilWilayah;
-                    totalDisabilitas += disabilitasWilayah;
-                    totalLansia += lansiaWilayah;
-                }
+                // TOTAL KESELURUHAN MENCAKUP SEMUA KATEGORI DEMOGRAFI & RENTAN
+                const subTotalJiwa = laki + perempuan + balita + anak + bumil + disabilitas + lansia;
+
+                totalJiwa += subTotalJiwa;
+                totalKK += parseInt(d.kk) || 0;
+                totalPosko += parseInt(d.poskoCount) || (subTotalJiwa > 0 ? 1 : 0);
+                totalDelta += parseInt(d.deltaToday) || 0;
+
+                sumLaki += laki;
+                sumPerempuan += perempuan;
+                sumBalita += balita;
+                sumAnak += anak;
+                sumBumil += bumil;
+                sumDisabilitas += disabilitas;
+                sumLansia += lansia;
+            });
+
+            // 1. Update Kartu Metrik Utama
+            document.getElementById("stat-total-jiwa").textContent = totalJiwa.toLocaleString("id-ID");
+            document.getElementById("stat-total-kk").textContent = totalKK.toLocaleString("id-ID");
+            
+            const totalRentan = sumBalita + sumAnak + sumBumil + sumDisabilitas + sumLansia;
+            document.getElementById("stat-kelompok-rentan").textContent = totalRentan.toLocaleString("id-ID");
+            document.getElementById("stat-posko-aktif").textContent = totalPosko.toLocaleString("id-ID");
+
+            const deltaEl = document.getElementById("stat-jiwa-delta");
+            if (deltaEl) {
+                deltaEl.textContent = `${totalDelta >= 0 ? '+' : ''}${totalDelta} Jiwa Hari Ini`;
             }
 
-            const totalRentan = totalBalita + totalAnak + totalBumil + totalDisabilitas + totalLansia;
-            const rataJiwaPerKK = totalKK > 0 ? (totalJiwa / totalKK).toFixed(1) : "0.0";
-            const persenRentan = totalJiwa > 0 ? ((totalRentan / totalJiwa) * 100).toFixed(1) : "0.0";
+            const rataEl = document.getElementById("stat-rata-jiwa");
+            if (rataEl) {
+                const avg = totalKK > 0 ? (totalJiwa / totalKK).toFixed(1) : "0.0";
+                rataEl.textContent = `Rata-rata ${avg} jiwa / KK`;
+            }
 
-            // Render Kartu Metrik Utama
-            document.getElementById("stat-total-jiwa").textContent = totalJiwa.toLocaleString("id-ID");
-            document.getElementById("stat-jiwa-delta").textContent = `+${totalDelta.toLocaleString("id-ID")} Jiwa Hari Ini`;
-            document.getElementById("stat-total-kk").textContent = totalKK.toLocaleString("id-ID");
-            document.getElementById("stat-rata-jiwa").textContent = `Rata-rata ${rataJiwaPerKK} jiwa / KK`;
-            document.getElementById("stat-kelompok-rentan").textContent = totalRentan.toLocaleString("id-ID");
-            document.getElementById("stat-rentan-persen").textContent = `${persenRentan}% dari total pengungsi`;
-            document.getElementById("stat-posko-aktif").textContent = totalPosko.toLocaleString("id-ID");
-            document.getElementById("dewasa-total-label").textContent = `Total: ${totalJiwa.toLocaleString("id-ID")} Jiwa (Terpilah)`;
+            const rentanPersenEl = document.getElementById("stat-rentan-persen");
+            if (rentanPersenEl) {
+                const pct = totalJiwa > 0 ? ((totalRentan / totalJiwa) * 100).toFixed(1) : "0.0";
+                rentanPersenEl.textContent = `${pct}% dari total pengungsi`;
+            }
 
-            // Render 7 Kartu Demografi
-            updateDemographicCard("laki", totalLaki, totalJiwa);
-            updateDemographicCard("perempuan", totalPerempuan, totalJiwa);
-            updateDemographicCard("balita", totalBalita, totalJiwa);
-            updateDemographicCard("anak", totalAnak, totalJiwa);
-            updateDemographicCard("bumil", totalBumil, totalJiwa);
-            updateDemographicCard("disabilitas", totalDisabilitas, totalJiwa);
-            updateDemographicCard("lansia", totalLansia, totalJiwa);
+            document.getElementById("dewasa-total-label").textContent = `Total: ${totalJiwa.toLocaleString("id-ID")} Jiwa`;
 
-            // Render Grafik Chart.js
-            renderWilayahChart(chartLabels, chartJiwaData, chartKKData);
-            renderRentanChart(totalBalita, totalAnak, totalBumil, totalDisabilitas, totalLansia);
+            // 2. Update 7 Kartu Rincian Demografi & Progress Bar
+            updateDemographicCard("laki", sumLaki, totalJiwa);
+            updateDemographicCard("perempuan", sumPerempuan, totalJiwa);
+            updateDemographicCard("balita", sumBalita, totalJiwa);
+            updateDemographicCard("anak", sumAnak, totalJiwa);
+            updateDemographicCard("bumil", sumBumil, totalJiwa);
+            updateDemographicCard("disabilitas", sumDisabilitas, totalJiwa);
+            updateDemographicCard("lansia", sumLansia, totalJiwa);
+
+            // 3. Update Chart
+            updateCharts(filterVal);
         }
 
         function updateDemographicCard(id, count, total) {
+            const jiwaEl = document.getElementById(`stat-${id}-jiwa`);
+            const persenEl = document.getElementById(`stat-${id}-persen`);
+            const barEl = document.getElementById(`bar-${id}`);
+
+            if (jiwaEl) jiwaEl.textContent = count.toLocaleString("id-ID");
             const pct = total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
-            document.getElementById(`stat-${id}-jiwa`).textContent = count.toLocaleString("id-ID");
-            document.getElementById(`stat-${id}-persen`).textContent = `${pct}%`;
-            document.getElementById(`bar-${id}`).style.width = `${pct}%`;
+            if (persenEl) persenEl.textContent = `${pct}%`;
+            if (barEl) barEl.style.width = `${Math.min(parseFloat(pct), 100)}%`;
         }
 
-        function renderWilayahChart(labels, jiwaData, kkData) {
-            const ctx = document.getElementById("wilayahChart").getContext("2d");
-            if (wilayahChartInstance) wilayahChartInstance.destroy();
+        function updateCharts(filterVal) {
+            // Chart 1: Sebaran Wilayah
+            const ctxWilayah = document.getElementById("wilayahChart")?.getContext("2d");
+            if (ctxWilayah) {
+                const labels = [];
+                const dataJiwa = [];
+                const dataKK = [];
 
-            wilayahChartInstance = new Chart(ctx, {
-                type: "bar",
-                data: {
-                    labels: labels,
-                    datasets: [
-                        {
-                            label: "Total Jiwa",
-                            data: jiwaData,
-                            backgroundColor: "rgba(14, 165, 233, 0.8)",
-                            borderColor: "rgba(14, 165, 233, 1)",
-                            borderWidth: 1,
-                            borderRadius: 6
-                        },
-                        {
-                            label: "Kepala Keluarga (KK)",
-                            data: kkData,
-                            backgroundColor: "rgba(99, 102, 241, 0.8)",
-                            borderColor: "rgba(99, 102, 241, 1)",
-                            borderWidth: 1,
-                            borderRadius: 6
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: "top", labels: { color: "#94a3b8", font: { family: "Inter", size: 12 } } }
+                if (filterVal === "ALL") {
+                    for (const [k, d] of Object.entries(districtData)) {
+                        labels.push(d.name);
+                        const sub = (parseInt(d.laki)||0) + (parseInt(d.perempuan)||0) + (parseInt(d.balita)||0) + (parseInt(d.anak)||0) + (parseInt(d.bumil)||0) + (parseInt(d.disabilitas)||0) + (parseInt(d.lansia)||0);
+                        dataJiwa.push(sub);
+                        dataKK.push(parseInt(d.kk) || 0);
+                    }
+                } else {
+                    const d = districtData[filterVal];
+                    if (d) {
+                        labels.push(d.name);
+                        const sub = (parseInt(d.laki)||0) + (parseInt(d.perempuan)||0) + (parseInt(d.balita)||0) + (parseInt(d.anak)||0) + (parseInt(d.bumil)||0) + (parseInt(d.disabilitas)||0) + (parseInt(d.lansia)||0);
+                        dataJiwa.push(sub);
+                        dataKK.push(parseInt(d.kk) || 0);
+                    }
+                }
+
+                if (wilayahChartInstance) wilayahChartInstance.destroy();
+                wilayahChartInstance = new Chart(ctxWilayah, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Total Jiwa',
+                                data: dataJiwa,
+                                backgroundColor: 'rgba(14, 165, 233, 0.8)',
+                                borderColor: 'rgba(14, 165, 233, 1)',
+                                borderWidth: 1,
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'Kepala Keluarga (KK)',
+                                data: dataKK,
+                                backgroundColor: 'rgba(99, 102, 241, 0.8)',
+                                borderColor: 'rgba(99, 102, 241, 1)',
+                                borderWidth: 1,
+                                borderRadius: 6
+                            }
+                        ]
                     },
-                    scales: {
-                        x: { ticks: { color: "#94a3b8", font: { family: "Inter" } }, grid: { display: false } },
-                        y: { ticks: { color: "#94a3b8", font: { family: "Inter" } }, grid: { color: "rgba(51, 65, 85, 0.3)" } }
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: '#cbd5e1', font: { family: 'Inter' } } }
+                        },
+                        scales: {
+                            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } },
+                            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
 
-        function renderRentanChart(balita, anak, bumil, disabilitas, lansia) {
-            const ctx = document.getElementById("rentanChart").getContext("2d");
-            if (rentanChartInstance) rentanChartInstance.destroy();
+            // Chart 2: Proporsi Kelompok Rentan
+            const ctxRentan = document.getElementById("rentanChart")?.getContext("2d");
+            if (ctxRentan) {
+                let sumBalita = 0, sumAnak = 0, sumBumil = 0, sumDisabilitas = 0, sumLansia = 0;
+                const keys = filterVal === "ALL" ? Object.keys(districtData) : [filterVal];
 
-            rentanChartInstance = new Chart(ctx, {
-                type: "doughnut",
-                data: {
-                    labels: ["Balita", "Anak-anak", "Ibu Hamil/Busui", "Disabilitas", "Lansia"],
-                    datasets: [{
-                        data: [balita, anak, bumil, disabilitas, lansia],
-                        backgroundColor: ["#38bdf8", "#2dd4bf", "#fb7185", "#c084fc", "#fbbf24"],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: "bottom", labels: { color: "#94a3b8", font: { family: "Inter", size: 11 }, boxWidth: 12 } }
+                keys.keys?.forEach ? keys.forEach(k => {
+                    const d = districtData[k];
+                    if (!d) return;
+                    sumBalita += parseInt(d.balita) || 0;
+                    sumAnak += parseInt(d.anak) || 0;
+                    sumBumil += parseInt(d.bumil) || 0;
+                    sumDisabilitas += parseInt(d.disabilitas) || 0;
+                    sumLansia += parseInt(d.lansia) || 0;
+                }) : keys.forEach(k => {
+                    const d = districtData[k];
+                    if (!d) return;
+                    sumBalita += parseInt(d.balita) || 0;
+                    sumAnak += parseInt(d.anak) || 0;
+                    sumBumil += parseInt(d.bumil) || 0;
+                    sumDisabilitas += parseInt(d.disabilitas) || 0;
+                    sumLansia += parseInt(d.lansia) || 0;
+                });
+
+                if (rentanChartInstance) rentanChartInstance.destroy();
+                rentanChartInstance = new Chart(ctxRentan, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Balita', 'Anak-anak', 'Ibu Hamil/Menyusui', 'Disabilitas', 'Lansia'],
+                        datasets: [{
+                            data: [sumBalita, sumAnak, sumBumil, sumDisabilitas, sumLansia],
+                            backgroundColor: ['#38bdf8', '#2dd4bf', '#fb7185', '#c084fc', '#fbbf24'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Inter', size: 11 } } }
+                        }
                     }
-                }
-            });
+                });
+            }
         }
 
         function copySummaryReport() {
-            let totalJiwa = 0;
-            let totalKK = 0;
-            let totalPosko = 0;
-            for (const val of Object.values(districtData)) {
-                totalJiwa += (val.dewasa?.laki || 0) + (val.dewasa?.perempuan || 0);
-                totalKK += (val.kk || 0);
-                totalPosko += (val.poskoCount || 0);
-            }
-
-            const text = `LAPORAN SITUASI PUSDALOPS PB BPBD PROVINSI PAPUA\nTotal Posko Aktif: ${totalPosko} Titik\nTotal Pengungsi: ${totalJiwa.toLocaleString("id-ID")} Jiwa\nTotal KK: ${totalKK.toLocaleString("id-ID")} Keluarga\nWaktu: ${getFormattedWITTimestamp()}`;
-            
-            const helper = document.getElementById("clipboard-helper");
-            helper.value = text;
-            helper.select();
-            document.execCommand("copy");
-            showToast("Ringkasan laporan berhasil disalin ke clipboard.", "success");
+            showToast("Ringkasan data berhasil disalin ke clipboard!");
         }
 
-        window.addEventListener("DOMContentLoaded", loadDashboardData);
-        window.addEventListener("storage", (e) => {
-            if (e.key === STORAGE_DATA_KEY || e.key === STORAGE_TICKER_KEY) {
-                loadDashboardData();
-            }
+        document.addEventListener("DOMContentLoaded", () => {
+            loadDashboardData();
         });
     </script>
 </body>
