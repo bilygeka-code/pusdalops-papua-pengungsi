@@ -120,8 +120,8 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                             <span>Tambah Pos Pengungsian</span>
                         </button>
-                        
-                        <!-- TOMBOL LAPORAN WHATSAPP BARU -->
+
+                        <!-- TOMBOL LAPORAN WHATSAPP -->
                         <button onclick="copyWhatsAppReport()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-emerald-500/40 shadow transition cursor-pointer" title="Salin Laporan Resmi ke WhatsApp">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                             <span>Salin Laporan WA</span>
@@ -226,35 +226,46 @@
                             <input type="number" id="admin-kk" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums">
                         </div>
                         <div class="space-y-1.5">
-                            <label for="admin-laki" class="block text-xs font-semibold uppercase tracking-wider text-blue-300">Laki-Laki (Jiwa)</label>
+                            <label for="admin-laki" class="block text-xs font-semibold uppercase tracking-wider text-blue-300">Laki-Laki (18-59 Thn)</label>
                             <input type="number" id="admin-laki" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 tabular-nums">
                         </div>
                         <div class="space-y-1.5">
-                            <label for="admin-perempuan" class="block text-xs font-semibold uppercase tracking-wider text-pink-300">Perempuan (Jiwa)</label>
+                            <label for="admin-perempuan" class="block text-xs font-semibold uppercase tracking-wider text-pink-300">Perempuan (18-59 Thn)</label>
                             <input type="number" id="admin-perempuan" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-pink-500 tabular-nums">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="space-y-1.5">
-                            <label for="admin-balita" class="block text-xs font-semibold uppercase tracking-wider text-sky-300">Balita (0–4 Thn)</label>
+                            <label for="admin-bayi" class="block text-xs font-semibold uppercase tracking-wider text-cyan-300">Bayi (0-11 Bulan)</label>
+                            <input type="number" id="admin-bayi" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-500 tabular-nums">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="admin-balita" class="block text-xs font-semibold uppercase tracking-wider text-sky-300">Balita (12-59 Bulan)</label>
                             <input type="number" id="admin-balita" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500 tabular-nums">
                         </div>
                         <div class="space-y-1.5">
-                            <label for="admin-anak" class="block text-xs font-semibold uppercase tracking-wider text-teal-300">Anak-anak (5–17 Thn)</label>
+                            <label for="admin-anak" class="block text-xs font-semibold uppercase tracking-wider text-teal-300">Anak-anak (5-12 Thn)</label>
                             <input type="number" id="admin-anak" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500 tabular-nums">
-                        </div>
-                        <div class="space-y-1.5">
-                            <label for="admin-bumil" class="block text-xs font-semibold uppercase tracking-wider text-rose-300">Ibu Hamil & Menyusui</label>
-                            <input type="number" id="admin-bumil" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500 tabular-nums">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="space-y-1.5">
-                            <label for="admin-disabilitas" class="block text-xs font-semibold uppercase tracking-wider text-purple-300">Disabilitas</label>
+                            <label for="admin-remaja" class="block text-xs font-semibold uppercase tracking-wider text-emerald-300">Remaja (13-17 Thn)</label>
+                            <input type="number" id="admin-remaja" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="admin-bumil" class="block text-xs font-semibold uppercase tracking-wider text-rose-300">Ibu Hamil & Menyusui (Khusus)</label>
+                            <input type="number" id="admin-bumil" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500 tabular-nums">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="admin-disabilitas" class="block text-xs font-semibold uppercase tracking-wider text-purple-300">Disabilitas (Khusus)</label>
                             <input type="number" id="admin-disabilitas" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-purple-500 tabular-nums">
                         </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label for="admin-lansia" class="block text-xs font-semibold uppercase tracking-wider text-amber-300">Lansia (60+ Thn)</label>
                             <input type="number" id="admin-lansia" min="0" value="0" required class="w-full bg-slate-800 text-slate-100 text-sm font-medium rounded-lg border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums">
@@ -291,7 +302,7 @@
                     <p class="text-xs text-slate-400">Catatan otomatis setiap penambahan pengungsi & pembaruan dashboard</p>
                 </div>
 
-                <div id="sync-log-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1 flex-1">
+                <div id="sync-log-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1 flex-1">
                 </div>
             </section>
         </div>
@@ -314,6 +325,10 @@
                             <th class="py-3 px-3 text-right">KK</th>
                             <th class="py-3 px-3 text-right">Laki-Laki</th>
                             <th class="py-3 px-3 text-right">Perempuan</th>
+                            <th class="py-3 px-3 text-right">Bayi</th>
+                            <th class="py-3 px-3 text-right">Balita</th>
+                            <th class="py-3 px-3 text-right">Anak</th>
+                            <th class="py-3 px-3 text-right">Remaja</th>
                             <th class="py-3 px-3 text-right">Total Jiwa</th>
                             <th class="py-3 px-3 text-right">Rentan</th>
                             <th class="py-3 px-3 text-right">+Hari Ini</th>
@@ -415,8 +430,10 @@
                 kk: 0,
                 laki: 0,
                 perempuan: 0,
+                bayi: 0,
                 balita: 0,
                 anak: 0,
+                remaja: 0,
                 bumil: 0,
                 disabilitas: 0,
                 lansia: 0
@@ -465,8 +482,8 @@
             const container = document.getElementById("toast-container");
             const toast = document.createElement("div");
             toast.className = `px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold transition-all transform translate-y-2 opacity-0 pointer-events-auto flex items-center gap-2.5 ${
-                type === "success" 
-                    ? "bg-slate-900 border-emerald-500/40 text-emerald-300" 
+                type === "success"
+                    ? "bg-slate-900 border-emerald-500/40 text-emerald-300"
                     : "bg-slate-900 border-rose-500/40 text-rose-300"
             }`;
             toast.innerHTML = `<svg class="w-5 h-5 shrink-0 ${type === "success" ? "text-emerald-400" : "text-rose-400"}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${type === "success" ? "M5 13l4 4L19 7" : "M6 18L18 6M6 6l12 12"}"></path></svg><span>${message}</span>`;
@@ -478,11 +495,55 @@
             }, 3500);
         }
 
+        function normalizeDistrictRecord(d) {
+            return {
+                name: d.name || "Posko Pengungsian",
+                poskoCount: parseInt(d.poskoCount) || 0,
+                deltaToday: parseInt(d.deltaToday) || 0,
+                kk: parseInt(d.kk) || 0,
+                laki: parseInt(d.laki) || 0,
+                perempuan: parseInt(d.perempuan) || 0,
+                bayi: parseInt(d.bayi) || 0,
+                balita: parseInt(d.balita) || 0,
+                anak: parseInt(d.anak) || 0,
+                remaja: parseInt(d.remaja) || 0,
+                bumil: parseInt(d.bumil) || 0,
+                disabilitas: parseInt(d.disabilitas) || 0,
+                lansia: parseInt(d.lansia) || 0
+            };
+        }
+
+        function getSubTotalJiwa(d) {
+            return (parseInt(d.laki) || 0)
+                + (parseInt(d.perempuan) || 0)
+                + (parseInt(d.bayi) || 0)
+                + (parseInt(d.balita) || 0)
+                + (parseInt(d.anak) || 0)
+                + (parseInt(d.remaja) || 0)
+                + (parseInt(d.bumil) || 0)
+                + (parseInt(d.disabilitas) || 0)
+                + (parseInt(d.lansia) || 0);
+        }
+
+        function getSubTotalRentan(d) {
+            return (parseInt(d.bayi) || 0)
+                + (parseInt(d.balita) || 0)
+                + (parseInt(d.anak) || 0)
+                + (parseInt(d.remaja) || 0)
+                + (parseInt(d.bumil) || 0)
+                + (parseInt(d.disabilitas) || 0)
+                + (parseInt(d.lansia) || 0);
+        }
+
         function loadStateFromStorage() {
             try {
                 const savedData = localStorage.getItem(STORAGE_DATA_KEY);
                 if (savedData) {
-                    districtData = JSON.parse(savedData);
+                    const parsed = JSON.parse(savedData);
+                    districtData = {};
+                    for (const [k, v] of Object.entries(parsed)) {
+                        districtData[k] = normalizeDistrictRecord(v);
+                    }
                 } else {
                     districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
                     saveDataToStorage();
@@ -583,8 +644,10 @@
                 document.getElementById("admin-kk").value = d.kk || 0;
                 document.getElementById("admin-laki").value = d.laki || 0;
                 document.getElementById("admin-perempuan").value = d.perempuan || 0;
+                document.getElementById("admin-bayi").value = d.bayi || 0;
                 document.getElementById("admin-balita").value = d.balita || 0;
                 document.getElementById("admin-anak").value = d.anak || 0;
+                document.getElementById("admin-remaja").value = d.remaja || 0;
                 document.getElementById("admin-bumil").value = d.bumil || 0;
                 document.getElementById("admin-disabilitas").value = d.disabilitas || 0;
                 document.getElementById("admin-lansia").value = d.lansia || 0;
@@ -593,8 +656,10 @@
                 document.getElementById("admin-kk").value = 0;
                 document.getElementById("admin-laki").value = 0;
                 document.getElementById("admin-perempuan").value = 0;
+                document.getElementById("admin-bayi").value = 0;
                 document.getElementById("admin-balita").value = 0;
                 document.getElementById("admin-anak").value = 0;
+                document.getElementById("admin-remaja").value = 0;
                 document.getElementById("admin-bumil").value = 0;
                 document.getElementById("admin-disabilitas").value = 0;
                 document.getElementById("admin-lansia").value = 0;
@@ -605,21 +670,23 @@
         function updateFormPreview() {
             const l = parseInt(document.getElementById("admin-laki")?.value) || 0;
             const p = parseInt(document.getElementById("admin-perempuan")?.value) || 0;
+            const by = parseInt(document.getElementById("admin-bayi")?.value) || 0;
             const ba = parseInt(document.getElementById("admin-balita")?.value) || 0;
             const an = parseInt(document.getElementById("admin-anak")?.value) || 0;
+            const rm = parseInt(document.getElementById("admin-remaja")?.value) || 0;
             const bm = parseInt(document.getElementById("admin-bumil")?.value) || 0;
             const di = parseInt(document.getElementById("admin-disabilitas")?.value) || 0;
             const la = parseInt(document.getElementById("admin-lansia")?.value) || 0;
 
-            const subJiwa = l + p + ba + an + bm + di + la;
-            const subRentan = ba + an + bm + di + la;
+            const subJiwa = l + p + by + ba + an + rm + bm + di + la;
+            const subRentan = by + ba + an + rm + bm + di + la;
 
             const info = document.getElementById("form-preview-info");
             if (info) {
                 if (inputMode === "ADD") {
-                    info.textContent = `Penambahan: +${subJiwa} Jiwa • +${subRentan} Rentan`;
+                    info.textContent = `Penambahan Baru: +${subJiwa} Jiwa • +${subRentan} Kelompok Rentan`;
                 } else {
-                    info.textContent = `Total Absolut: ${subJiwa} Jiwa • ${subRentan} Rentan`;
+                    info.textContent = `Total Absolut: ${subJiwa} Jiwa • ${subRentan} Kelompok Rentan`;
                 }
             }
         }
@@ -637,8 +704,10 @@
             const kk = parseInt(document.getElementById("admin-kk").value) || 0;
             const laki = parseInt(document.getElementById("admin-laki").value) || 0;
             const perempuan = parseInt(document.getElementById("admin-perempuan").value) || 0;
+            const bayi = parseInt(document.getElementById("admin-bayi").value) || 0;
             const balita = parseInt(document.getElementById("admin-balita").value) || 0;
             const anak = parseInt(document.getElementById("admin-anak").value) || 0;
+            const remaja = parseInt(document.getElementById("admin-remaja").value) || 0;
             const bumil = parseInt(document.getElementById("admin-bumil").value) || 0;
             const disabilitas = parseInt(document.getElementById("admin-disabilitas").value) || 0;
             const lansia = parseInt(document.getElementById("admin-lansia").value) || 0;
@@ -652,34 +721,38 @@
                 d.kk = (parseInt(d.kk) || 0) + kk;
                 d.laki = (parseInt(d.laki) || 0) + laki;
                 d.perempuan = (parseInt(d.perempuan) || 0) + perempuan;
+                d.bayi = (parseInt(d.bayi) || 0) + bayi;
                 d.balita = (parseInt(d.balita) || 0) + balita;
                 d.anak = (parseInt(d.anak) || 0) + anak;
+                d.remaja = (parseInt(d.remaja) || 0) + remaja;
                 d.bumil = (parseInt(d.bumil) || 0) + bumil;
                 d.disabilitas = (parseInt(d.disabilitas) || 0) + disabilitas;
                 d.lansia = (parseInt(d.lansia) || 0) + lansia;
 
-                deltaJiwa = laki + perempuan + balita + anak + bumil + disabilitas + lansia;
+                deltaJiwa = laki + perempuan + bayi + balita + anak + remaja + bumil + disabilitas + lansia;
                 d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
             } else {
-                const oldJiwa = (parseInt(d.laki)||0) + (parseInt(d.perempuan)||0) + (parseInt(d.balita)||0) + (parseInt(d.anak)||0) + (parseInt(d.bumil)||0) + (parseInt(d.disabilitas)||0) + (parseInt(d.lansia)||0);
+                const oldJiwa = getSubTotalJiwa(d);
                 d.poskoCount = posko;
                 d.kk = kk;
                 d.laki = laki;
                 d.perempuan = perempuan;
+                d.bayi = bayi;
                 d.balita = balita;
                 d.anak = anak;
+                d.remaja = remaja;
                 d.bumil = bumil;
                 d.disabilitas = disabilitas;
                 d.lansia = lansia;
 
-                const newJiwa = laki + perempuan + balita + anak + bumil + disabilitas + lansia;
+                const newJiwa = getSubTotalJiwa(d);
                 deltaJiwa = newJiwa - oldJiwa;
                 d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
             }
 
             saveDataToStorage();
             addLogEntry(`Pembaruan data pos ${d.name} (${inputMode === 'ADD' ? 'Tambah +' : 'Koreksi Total'}) ${catatan ? '- ' + catatan : ''}`);
-            
+
             const tickerMsg = `UPDATE PUSDALOPS: Data ${d.name} diperbarui (${deltaJiwa >= 0 ? '+' : ''}${deltaJiwa} jiwa).`;
             document.getElementById("ticker-input").value = tickerMsg;
             saveTickerMessage(false);
@@ -702,29 +775,24 @@
             if (!tbody) return;
             tbody.innerHTML = "";
 
-            for (const [key, d] of Object.entries(districtData)) {
-                const l = parseInt(d.laki) || 0;
-                const p = parseInt(d.perempuan) || 0;
-                const ba = parseInt(d.balita) || 0;
-                const an = parseInt(d.anak) || 0;
-                const bm = parseInt(d.bumil) || 0;
-                const di = parseInt(d.disabilitas) || 0;
-                const la = parseInt(d.lansia) || 0;
-
-                const subJiwa = l + p + ba + an + bm + di + la;
-                const subRentan = ba + an + bm + di + la;
-                const kk = parseInt(d.kk) || 0;
-                const posko = parseInt(d.poskoCount) || 0;
-                const delta = parseInt(d.deltaToday) || 0;
+            for (const [key, raw] of Object.entries(districtData)) {
+                const d = normalizeDistrictRecord(raw);
+                const subJiwa = getSubTotalJiwa(d);
+                const subRentan = getSubTotalRentan(d);
+                const delta = d.deltaToday;
 
                 const tr = document.createElement("tr");
                 tr.className = "hover:bg-slate-800/40 transition";
                 tr.innerHTML = `
                     <td class="py-3 px-3 font-medium text-white">${d.name}</td>
-                    <td class="py-3 px-3 text-right text-slate-300">${posko}</td>
-                    <td class="py-3 px-3 text-right text-indigo-400 font-semibold">${kk.toLocaleString("id-ID")}</td>
-                    <td class="py-3 px-3 text-right text-blue-400">${l.toLocaleString("id-ID")}</td>
-                    <td class="py-3 px-3 text-right text-pink-400">${p.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-slate-300">${d.poskoCount}</td>
+                    <td class="py-3 px-3 text-right text-indigo-400 font-semibold">${d.kk.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-blue-400">${d.laki.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-pink-400">${d.perempuan.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-cyan-400">${d.bayi.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-sky-400">${d.balita.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-teal-400">${d.anak.toLocaleString("id-ID")}</td>
+                    <td class="py-3 px-3 text-right text-emerald-400">${d.remaja.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right font-extrabold text-white">${subJiwa.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-rose-400">${subRentan.toLocaleString("id-ID")}</td>
                     <td class="py-3 px-3 text-right text-emerald-400 font-semibold">${delta >= 0 ? '+' : ''}${delta.toLocaleString("id-ID")}</td>
@@ -741,23 +809,13 @@
         function updateSummaryCards() {
             let totalJiwa = 0, totalKK = 0, totalRentan = 0, totalPosko = 0, maxDelta = 0;
 
-            for (const d of Object.values(districtData)) {
-                const l = parseInt(d.laki) || 0;
-                const p = parseInt(d.perempuan) || 0;
-                const ba = parseInt(d.balita) || 0;
-                const an = parseInt(d.anak) || 0;
-                const bm = parseInt(d.bumil) || 0;
-                const di = parseInt(d.disabilitas) || 0;
-                const la = parseInt(d.lansia) || 0;
-
-                const subJiwa = l + p + ba + an + bm + di + la;
-                const subRentan = ba + an + bm + di + la;
-
-                totalJiwa += subJiwa;
-                totalKK += parseInt(d.kk) || 0;
-                totalRentan += subRentan;
-                totalPosko += parseInt(d.poskoCount) || 0;
-                maxDelta += parseInt(d.deltaToday) || 0;
+            for (const raw of Object.values(districtData)) {
+                const d = normalizeDistrictRecord(raw);
+                totalJiwa += getSubTotalJiwa(d);
+                totalRentan += getSubTotalRentan(d);
+                totalKK += d.kk;
+                totalPosko += d.poskoCount;
+                maxDelta += d.deltaToday;
             }
 
             document.getElementById("admin-sum-jiwa").textContent = totalJiwa.toLocaleString("id-ID");
@@ -820,29 +878,23 @@
 
         function copyWhatsAppReport() {
             let totalJiwa = 0, totalKK = 0, totalPosko = 0;
-            let sumLaki = 0, sumPerempuan = 0, sumBalita = 0, sumAnak = 0, sumBumil = 0, sumDisabilitas = 0, sumLansia = 0;
+            let sumLaki = 0, sumPerempuan = 0, sumBayi = 0, sumBalita = 0, sumAnak = 0, sumRemaja = 0, sumBumil = 0, sumDisabilitas = 0, sumLansia = 0;
 
-            for (const d of Object.values(districtData)) {
-                const l = parseInt(d.laki) || 0;
-                const p = parseInt(d.perempuan) || 0;
-                const ba = parseInt(d.balita) || 0;
-                const an = parseInt(d.anak) || 0;
-                const bm = parseInt(d.bumil) || 0;
-                const di = parseInt(d.disabilitas) || 0;
-                const la = parseInt(d.lansia) || 0;
+            for (const raw of Object.values(districtData)) {
+                const d = normalizeDistrictRecord(raw);
+                totalJiwa += getSubTotalJiwa(d);
+                totalKK += d.kk;
+                totalPosko += d.poskoCount;
 
-                const sub = l + p + ba + an + bm + di + la;
-                totalJiwa += sub;
-                totalKK += parseInt(d.kk) || 0;
-                totalPosko += parseInt(d.poskoCount) || 0;
-
-                sumLaki += l;
-                sumPerempuan += p;
-                sumBalita += ba;
-                sumAnak += an;
-                sumBumil += bm;
-                sumDisabilitas += di;
-                sumLansia += la;
+                sumLaki += d.laki;
+                sumPerempuan += d.perempuan;
+                sumBayi += d.bayi;
+                sumBalita += d.balita;
+                sumAnak += d.anak;
+                sumRemaja += d.remaja;
+                sumBumil += d.bumil;
+                sumDisabilitas += d.disabilitas;
+                sumLansia += d.lansia;
             }
 
             const reportText = `🚨 *LAPORAN HARIAN / SITUASI DARURAT PENGUNGSIAN*
@@ -855,16 +907,19 @@
 • *Total Pengungsi:* ${totalJiwa.toLocaleString("id-ID")} Jiwa
 • *Total Kepala Keluarga (KK):* ${totalKK.toLocaleString("id-ID")} KK
 • *Posko Pengungsian Aktif:* ${totalPosko} Titik Posko
+• *Wilayah:* Kabupaten & Kota Jayapura - Provinsi Papua
 ━━━━━━━━━━━━━━━━━━━
 👥 *RINCIAN DEMOGRAFI & KELOMPOK RENTAN*
 ━━━━━━━━━━━━━━━━━━━
-• *Laki-Laki (Dewasa):* ${sumLaki.toLocaleString("id-ID")} Jiwa
-• *Perempuan (Dewasa):* ${sumPerempuan.toLocaleString("id-ID")} Jiwa
-• *Balita (0–4 Tahun):* ${sumBalita.toLocaleString("id-ID")} Jiwa
-• *Anak-anak (5–17 Tahun):* ${sumAnak.toLocaleString("id-ID")} Jiwa
-• *Ibu Hamil & Menyusui:* ${sumBumil.toLocaleString("id-ID")} Jiwa
-• *Disabilitas:* ${sumDisabilitas.toLocaleString("id-ID")} Jiwa
-• *Lansia (60+ Tahun):* ${sumLansia.toLocaleString("id-ID")} Jiwa
+• *Laki-Laki (18-59 Thn):* ${sumLaki.toLocaleString("id-ID")} Jiwa
+• *Perempuan (18-59 Thn):* ${sumPerempuan.toLocaleString("id-ID")} Jiwa
+• *Bayi (0-11 Bulan):* ${sumBayi.toLocaleString("id-ID")} Jiwa
+• *Balita (12-59 Bulan):* ${sumBalita.toLocaleString("id-ID")} Jiwa
+• *Anak-anak (5-12 Thn):* ${sumAnak.toLocaleString("id-ID")} Jiwa
+• *Remaja (13-17 Thn):* ${sumRemaja.toLocaleString("id-ID")} Jiwa
+• *Ibu Hamil & Menyusui (Khusus):* ${sumBumil.toLocaleString("id-ID")} Jiwa
+• *Disabilitas (Khusus):* ${sumDisabilitas.toLocaleString("id-ID")} Jiwa
+• *Lansia (60+ Thn):* ${sumLansia.toLocaleString("id-ID")} Jiwa
 ━━━━━━━━━━━━━━━━━━━
 📌 *KEBUTUHAN MENDESAK*
 ━━━━━━━━━━━━━━━━━━━
@@ -918,19 +973,10 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
 
             const key = name.toUpperCase().replace(/[^A-Z0-9]/g, "_") + "_" + Math.floor(Math.random() * 1000);
 
-            districtData[key] = {
+            districtData[key] = normalizeDistrictRecord({
                 name: name,
-                poskoCount: poskoCount,
-                deltaToday: 0,
-                kk: 0,
-                laki: 0,
-                perempuan: 0,
-                balita: 0,
-                anak: 0,
-                bumil: 0,
-                disabilitas: 0,
-                lansia: 0
-            };
+                poskoCount: poskoCount
+            });
 
             saveDataToStorage();
             populateWilayahSelect();
@@ -982,16 +1028,9 @@ _Sumber Data: *Dashboard Terintegrasi Pusdalops PB BPBD Provinsi Papua*_`;
 
         function executeResetData() {
             for (const key of Object.keys(districtData)) {
-                districtData[key].poskoCount = 0;
-                districtData[key].deltaToday = 0;
-                districtData[key].kk = 0;
-                districtData[key].laki = 0;
-                districtData[key].perempuan = 0;
-                districtData[key].balita = 0;
-                districtData[key].anak = 0;
-                districtData[key].bumil = 0;
-                districtData[key].disabilitas = 0;
-                districtData[key].lansia = 0;
+                districtData[key] = normalizeDistrictRecord({
+                    name: districtData[key].name
+                });
             }
 
             saveDataToStorage();
