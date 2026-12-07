@@ -547,6 +547,7 @@
             updateDashboardUI();
         }
 
+        // Ibu Hamil & Menyusui (bumil) tidak dihitung ke dalam total jiwa pengungsi
         function getDistrictSubTotal(d) {
             return (parseInt(d.laki) || 0)
                 + (parseInt(d.perempuan) || 0)
@@ -554,7 +555,6 @@
                 + (parseInt(d.balita) || 0)
                 + (parseInt(d.anak) || 0)
                 + (parseInt(d.remaja) || 0)
-                + (parseInt(d.bumil) || 0)
                 + (parseInt(d.disabilitas) || 0)
                 + (parseInt(d.lansia) || 0);
         }
@@ -593,7 +593,7 @@
                 const disabilitas = parseInt(d.disabilitas) || 0;
                 const lansia = parseInt(d.lansia) || 0;
 
-                const subTotalJiwa = laki + perempuan + bayi + balita + anak + remaja + bumil + disabilitas + lansia;
+                const subTotalJiwa = laki + perempuan + bayi + balita + anak + remaja + disabilitas + lansia;
 
                 totalJiwa += subTotalJiwa;
                 totalKK += parseInt(d.kk) || 0;
