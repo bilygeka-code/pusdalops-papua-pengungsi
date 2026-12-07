@@ -513,6 +513,7 @@
             };
         }
 
+        // Ibu Hamil & Menyusui (bumil) tidak dihitung ke dalam total jiwa pengungsi
         function getSubTotalJiwa(d) {
             return (parseInt(d.laki) || 0)
                 + (parseInt(d.perempuan) || 0)
@@ -520,7 +521,6 @@
                 + (parseInt(d.balita) || 0)
                 + (parseInt(d.anak) || 0)
                 + (parseInt(d.remaja) || 0)
-                + (parseInt(d.bumil) || 0)
                 + (parseInt(d.disabilitas) || 0)
                 + (parseInt(d.lansia) || 0);
         }
@@ -678,7 +678,7 @@
             const di = parseInt(document.getElementById("admin-disabilitas")?.value) || 0;
             const la = parseInt(document.getElementById("admin-lansia")?.value) || 0;
 
-            const subJiwa = l + p + by + ba + an + rm + bm + di + la;
+            const subJiwa = l + p + by + ba + an + rm + di + la;
             const subRentan = by + ba + an + rm + bm + di + la;
 
             const info = document.getElementById("form-preview-info");
@@ -729,7 +729,7 @@
                 d.disabilitas = (parseInt(d.disabilitas) || 0) + disabilitas;
                 d.lansia = (parseInt(d.lansia) || 0) + lansia;
 
-                deltaJiwa = laki + perempuan + bayi + balita + anak + remaja + bumil + disabilitas + lansia;
+                deltaJiwa = laki + perempuan + bayi + balita + anak + remaja + disabilitas + lansia;
                 d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
             } else {
                 const oldJiwa = getSubTotalJiwa(d);
