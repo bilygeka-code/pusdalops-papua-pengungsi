@@ -682,12 +682,18 @@
             const subRentan = by + ba + an + rm + bm + di + la;
 
             const info = document.getElementById("form-preview-info");
-            if (info) {
-                if (inputMode === "ADD") {
-                    info.textContent = `Penambahan Baru: +${subJiwa} Jiwa • +${subRentan} Kelompok Rentan`;
-                } else {
-                    info.textContent = `Total Absolut: ${subJiwa} Jiwa • ${subRentan} Kelompok Rentan`;
-                }
+            if (!info) return;
+
+            const key = document.getElementById("admin-wilayah")?.value;
+            const currentDistrict = key && districtData[key] ? normalizeDistrictRecord(districtData[key]) : null;
+
+            if (inputMode === "ADD") {
+                info.textContent = `Penambahan Baru: +${subJiwa} Jiwa • +${subRentan} Kelompok Rentan`;
+            } else {
+                const currentJiwa = currentDistrict ? getSubTotalJiwa(currentDistrict) : 0;
+                const selisih = subJiwa - currentJiwa;
+                const tanda = selisih >= 0 ? "+" : "";
+                info.textContent = `Total Baru: ${subJiwa} Jiwa (${tanda}${selisih}) • ${subRentan} Kelompok Rentan`;
             }
         }
 
@@ -713,26 +719,22 @@
             const lansia = parseInt(document.getElementById("admin-lansia").value) || 0;
             const catatan = document.getElementById("admin-catatan").value.trim();
 
-            const d = districtData[key];
-            let deltaJiwa = 0;
+            const d = normalizeDistrictRecord(districtData[key]);
+            const oldJiwa = getSubTotalJiwa(d);
 
             if (inputMode === "ADD") {
-                d.poskoCount = (parseInt(d.poskoCount) || 0) + posko;
-                d.kk = (parseInt(d.kk) || 0) + kk;
-                d.laki = (parseInt(d.laki) || 0) + laki;
-                d.perempuan = (parseInt(d.perempuan) || 0) + perempuan;
-                d.bayi = (parseInt(d.bayi) || 0) + bayi;
-                d.balita = (parseInt(d.balita) || 0) + balita;
-                d.anak = (parseInt(d.anak) || 0) + anak;
-                d.remaja = (parseInt(d.remaja) || 0) + remaja;
-                d.bumil = (parseInt(d.bumil) || 0) + bumil;
-                d.disabilitas = (parseInt(d.disabilitas) || 0) + disabilitas;
-                d.lansia = (parseInt(d.lansia) || 0) + lansia;
-
-                deltaJiwa = laki + perempuan + bayi + balita + anak + remaja + disabilitas + lansia;
-                d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
+                d.poskoCount += posko;
+                d.kk += kk;
+                d.laki += laki;
+                d.perempuan += perempuan;
+                d.bayi += bayi;
+                d.balita += balita;
+                d.anak += anak;
+                d.remaja += remaja;
+                d.bumil += bumil;
+                d.disabilitas += disabilitas;
+                d.lansia += lansia;
             } else {
-                const oldJiwa = getSubTotalJiwa(d);
                 d.poskoCount = posko;
                 d.kk = kk;
                 d.laki = laki;
@@ -744,16 +746,20 @@
                 d.bumil = bumil;
                 d.disabilitas = disabilitas;
                 d.lansia = lansia;
-
-                const newJiwa = getSubTotalJiwa(d);
-                deltaJiwa = newJiwa - oldJiwa;
-                d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
             }
 
-            saveDataToStorage();
-            addLogEntry(`Pembaruan data pos ${d.name} (${inputMode === 'ADD' ? 'Tambah +' : 'Koreksi Total'}) ${catatan ? '- ' + catatan : ''}`);
+            const newJiwa = getSubTotalJiwa(d);
+            const deltaJiwa = newJiwa - oldJiwa;
+            d.deltaToday = (parseInt(d.deltaToday) || 0) + deltaJiwa;
 
-            const tickerMsg = `UPDATE PUSDALOPS: Data ${d.name} diperbarui (${deltaJiwa >= 0 ? '+' : ''}${deltaJiwa} jiwa).`;
+            districtData[key] = d;
+
+            saveDataToStorage();
+            addLogEntry(
+                `Pembaruan data pos ${d.name} (${inputMode === "ADD" ? "Tambah" : "Koreksi Total"}, ${deltaJiwa >= 0 ? "+" : ""}${deltaJiwa} jiwa)${catatan ? " - " + catatan : ""}`
+            );
+
+            const tickerMsg = `UPDATE PUSDALOPS: Data ${d.name} diperbarui (${deltaJiwa >= 0 ? "+" : ""}${deltaJiwa} jiwa).`;
             document.getElementById("ticker-input").value = tickerMsg;
             saveTickerMessage(false);
 
