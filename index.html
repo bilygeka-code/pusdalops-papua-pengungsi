@@ -55,6 +55,23 @@
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        .animate-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: tickerScroll 22s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-sky-500 selection:text-white">
@@ -131,14 +148,16 @@
             </div>
 
             <!-- Ticker Realtime -->
-            <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-1 rounded-md text-xs font-bold shrink-0 self-start sm:self-auto">
+            <div class="pt-3 border-t border-slate-800/80 flex items-center gap-3 overflow-hidden">
+                <div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-1 rounded-md text-xs font-bold shrink-0">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>UPDATE REALTIME:</span>
                 </div>
-                <p id="dashboard-ticker-text" class="text-xs sm:text-sm text-slate-200 font-medium truncate">
-                    Pemantauan data pengungsi Pusdalops PB BPBD Provinsi Papua aktif.
-                </p>
+                <div class="flex-1 overflow-hidden">
+                    <p id="dashboard-ticker-text" class="text-xs sm:text-sm text-slate-200 font-medium animate-ticker tabular-nums">
+                        UPDATE PUSDALOPS PB: Total 0 jiwa pengungsi terdata di wilayah Kabupaten &amp; Kota Jayapura. Pemantauan posko aktif berjalan real-time.
+                    </p>
+                </div>
             </div>
         </header>
 
@@ -218,7 +237,7 @@
                     </div>
                 </div>
                 <div class="mt-4">
-                    <span class="text-xs font-medium text-slate-400">Tersebar di Kabupaten & Kota Jayapura - Provinsi Papua</span>
+                    <span class="text-xs font-medium text-slate-400">Tersebar di Kabupaten &amp; Kota Jayapura - Provinsi Papua</span>
                 </div>
             </div>
         </section>
@@ -227,7 +246,7 @@
         <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-md space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-white">Rincian Pengungsi (Jenis Kelamin, Usia & Kondisi Khusus)</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-white">Rincian Pengungsi (Jenis Kelamin, Usia &amp; Kondisi Khusus)</h2>
                     <p class="text-xs sm:text-sm text-slate-400">Distribusi demografi berdasarkan jenis kelamin, kelompok usia, ibu hamil/menyusui, serta disabilitas</p>
                 </div>
                 <span id="dewasa-total-label" class="text-xs font-mono text-sky-400 bg-sky-500/10 px-3 py-1.5 rounded-md border border-sky-500/20 self-start sm:self-auto tabular-nums">
@@ -360,7 +379,7 @@
                 <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-1.5 mb-3">
-                            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider leading-tight">Ibu Hamil & Menyusui</span>
+                            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider leading-tight">Ibu Hamil &amp; Menyusui</span>
                             <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800 shrink-0">Khusus</span>
                         </div>
                         <div class="flex items-baseline justify-between gap-1.5">
@@ -423,7 +442,7 @@
             <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-md flex flex-col justify-between space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <h2 id="main-chart-title" class="text-base sm:text-lg font-bold text-white">Sebaran Pengungsi & KK per Wilayah/Posko</h2>
+                        <h2 id="main-chart-title" class="text-base sm:text-lg font-bold text-white">Sebaran Pengungsi &amp; KK per Wilayah/Posko</h2>
                         <p id="main-chart-subtitle" class="text-xs sm:text-sm text-slate-400">Perbandingan otomatis total jiwa dan kepala keluarga (KK)</p>
                     </div>
                     <span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
@@ -525,17 +544,32 @@
             }, 3500);
         }
 
-        function loadTickerData() {
+        // Ibu Hamil & Menyusui (bumil) tidak dihitung ke dalam total jiwa pengungsi
+        function getDistrictSubTotal(d) {
+            return (parseInt(d.laki) || 0)
+                + (parseInt(d.perempuan) || 0)
+                + (parseInt(d.bayi) || 0)
+                + (parseInt(d.balita) || 0)
+                + (parseInt(d.anak) || 0)
+                + (parseInt(d.remaja) || 0)
+                + (parseInt(d.disabilitas) || 0)
+                + (parseInt(d.lansia) || 0);
+        }
+
+        function getAllDistrictsTotalJiwa() {
+            let grandTotal = 0;
+            for (const d of Object.values(districtData)) {
+                if (!d) continue;
+                grandTotal += getDistrictSubTotal(d);
+            }
+            return grandTotal;
+        }
+
+        function updateTickerText() {
             const tickerEl = document.getElementById("dashboard-ticker-text");
             if (!tickerEl) return;
-            try {
-                const savedTicker = localStorage.getItem(STORAGE_TICKER_KEY);
-                tickerEl.textContent = savedTicker && savedTicker.trim()
-                    ? savedTicker.trim()
-                    : "Pemantauan data pengungsi Pusdalops PB BPBD Provinsi Papua aktif.";
-            } catch (e) {
-                tickerEl.textContent = "Pemantauan data pengungsi Pusdalops PB BPBD Provinsi Papua aktif.";
-            }
+            const totalSemuaPos = getAllDistrictsTotalJiwa();
+            tickerEl.textContent = `UPDATE PUSDALOPS PB: Total ${totalSemuaPos.toLocaleString("id-ID")} jiwa pengungsi terdata di wilayah Kabupaten & Kota Jayapura. Pemantauan posko aktif berjalan real-time.`;
         }
 
         function loadDashboardData() {
@@ -550,7 +584,6 @@
                 console.error("Gagal memuat data localStorage:", e);
                 districtData = JSON.parse(JSON.stringify(DEFAULT_DISTRICTS));
             }
-            loadTickerData();
             populateFilterOptions();
             updateDashboardUI();
         }
@@ -573,19 +606,9 @@
             updateDashboardUI();
         }
 
-        // Ibu Hamil & Menyusui (bumil) tidak dihitung ke dalam total jiwa pengungsi
-        function getDistrictSubTotal(d) {
-            return (parseInt(d.laki) || 0)
-                + (parseInt(d.perempuan) || 0)
-                + (parseInt(d.bayi) || 0)
-                + (parseInt(d.balita) || 0)
-                + (parseInt(d.anak) || 0)
-                + (parseInt(d.remaja) || 0)
-                + (parseInt(d.disabilitas) || 0)
-                + (parseInt(d.lansia) || 0);
-        }
-
         function updateDashboardUI() {
+            updateTickerText();
+
             const filterVal = document.getElementById("wilayah-filter")?.value || "ALL";
 
             let totalJiwa = 0;
@@ -623,7 +646,7 @@
 
                 totalJiwa += subTotalJiwa;
                 totalKK += parseInt(d.kk) || 0;
-                totalPosko += parseInt(d.poskoCount) || (subTotalJiwa > 0 ? 1 : 0);
+                totalPosko += parseInt(d.poskoCount) || 0;
                 totalDelta += parseInt(d.deltaToday) || 0;
 
                 sumLaki += laki;
@@ -827,11 +850,25 @@
                 navigator.clipboard.writeText(ringkasan).then(() => {
                     showToast("Ringkasan data berhasil disalin ke clipboard!");
                 }).catch(() => {
-                    showToast("Ringkasan data berhasil disalin ke clipboard!");
+                    fallbackCopyText(ringkasan);
                 });
             } else {
-                showToast("Ringkasan data berhasil disalin ke clipboard!");
+                fallbackCopyText(ringkasan);
             }
+        }
+
+        function fallbackCopyText(text) {
+            const helper = document.getElementById("clipboard-helper");
+            if (helper) {
+                helper.value = text;
+                helper.select();
+                try {
+                    document.execCommand("copy");
+                } catch (e) {
+                    console.warn("Fallback copy gagal:", e);
+                }
+            }
+            showToast("Ringkasan data berhasil disalin ke clipboard!");
         }
 
         window.addEventListener("storage", (e) => {
